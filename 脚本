@@ -1,6 +1,4 @@
--- Roblox自然灾害模拟器终极完美版 - 完全优化版
--- 包含所有新功能和修复
-
+-- Roblox自然灾害模拟器终极优化版 - 全功能修复+UI重构
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
@@ -13,7 +11,7 @@ local VirtualInputManager = game:GetService("VirtualInputManager")
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 
--- 卡密系统
+-- 卡密系统（可修改密码）
 local correctPassword = "114514"
 local isAuthenticated = false
 
@@ -412,51 +410,51 @@ function createMainUI()
     -- 创建飞行控制UI
     local flightControls = createFlightControls(screenGui)
 
-    -- 创建可拖动的主控制面板
+    -- 创建可拖动的主控制面板（全新UI风格）
     local mainFrame = Instance.new("Frame")
     mainFrame.Name = "MainFrame"
-    mainFrame.Size = UDim2.new(0, 400, 0, 600)
+    mainFrame.Size = UDim2.new(0, 420, 0, 650)
     mainFrame.Position = UDim2.new(0, 20, 0, 20)
-    mainFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 25)
-    mainFrame.BackgroundTransparency = 0.05
+    mainFrame.BackgroundColor3 = Color3.fromRGB(10, 10, 20)
+    mainFrame.BackgroundTransparency = 0.0
     mainFrame.BorderSizePixel = 0
     mainFrame.ClipsDescendants = true
 
     -- 渐变背景
     local gradient = Instance.new("UIGradient")
     gradient.Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Color3.fromRGB(25, 25, 40)),
-        ColorSequenceKeypoint.new(1, Color3.fromRGB(35, 35, 60))
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(15, 15, 30)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(25, 25, 50))
     })
     gradient.Rotation = 45
     gradient.Parent = mainFrame
 
     -- 圆角
     local corner = Instance.new("UICorner")
-    corner.CornerRadius = UDim.new(0, 20)
+    corner.CornerRadius = UDim.new(0, 24)
     corner.Parent = mainFrame
 
     -- 标题栏（用于拖动和折叠）
     local titleBar = Instance.new("Frame")
     titleBar.Name = "TitleBar"
-    titleBar.Size = UDim2.new(1, 0, 0, 50)
+    titleBar.Size = UDim2.new(1, 0, 0, 60)
     titleBar.Position = UDim2.new(0, 0, 0, 0)
-    titleBar.BackgroundColor3 = Color3.fromRGB(35, 35, 55)
+    titleBar.BackgroundColor3 = Color3.fromRGB(25, 25, 40)
     titleBar.BackgroundTransparency = 0.1
     titleBar.BorderSizePixel = 0
     titleBar.Parent = mainFrame
 
     local titleCorner = Instance.new("UICorner")
-    titleCorner.CornerRadius = UDim.new(0, 20)
+    titleCorner.CornerRadius = UDim.new(0, 24)
     titleCorner.Parent = titleBar
 
     local titleLabel = Instance.new("TextLabel")
-    titleLabel.Size = UDim2.new(0.6, 0, 1, 0)
+    titleLabel.Size = UDim2.new(0.7, 0, 1, 0)
     titleLabel.Position = UDim2.new(0, 20, 0, 0)
     titleLabel.BackgroundTransparency = 1
-    titleLabel.Text = "🌟 终极控制面板"
+    titleLabel.Text = "🌪️ 自然灾害模拟器 - 终极版"
     titleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
-    titleLabel.TextSize = 20
+    titleLabel.TextSize = 22
     titleLabel.Font = Enum.Font.GothamBold
     titleLabel.TextXAlignment = Enum.TextXAlignment.Left
     titleLabel.Parent = titleBar
@@ -464,36 +462,36 @@ function createMainUI()
     -- 折叠按钮
     local toggleButton = Instance.new("TextButton")
     toggleButton.Name = "ToggleButton"
-    toggleButton.Size = UDim2.new(0, 90, 0, 35)
-    toggleButton.Position = UDim2.new(1, -100, 0.5, -17.5)
-    toggleButton.BackgroundColor3 = Color3.fromRGB(60, 60, 90)
+    toggleButton.Size = UDim2.new(0, 100, 0, 40)
+    toggleButton.Position = UDim2.new(1, -110, 0.5, -20)
+    toggleButton.BackgroundColor3 = Color3.fromRGB(50, 50, 70)
     toggleButton.BackgroundTransparency = 0.2
-    toggleButton.Text = "折叠"
+    toggleButton.Text = "折叠面板"
     toggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-    toggleButton.TextSize = 14
+    toggleButton.TextSize = 16
     toggleButton.Font = Enum.Font.Gotham
     toggleButton.Parent = titleBar
 
     local toggleCorner = Instance.new("UICorner")
-    toggleCorner.CornerRadius = UDim.new(0, 12)
+    toggleCorner.CornerRadius = UDim.new(0, 16)
     toggleCorner.Parent = toggleButton
 
     -- 内容区域（带滚动）
     local contentScrollingFrame = Instance.new("ScrollingFrame")
     contentScrollingFrame.Name = "ContentScrollingFrame"
-    contentScrollingFrame.Size = UDim2.new(1, -10, 1, -60)
-    contentScrollingFrame.Position = UDim2.new(0, 5, 0, 55)
+    contentScrollingFrame.Size = UDim2.new(1, -10, 1, -70)
+    contentScrollingFrame.Position = UDim2.new(0, 5, 0, 65)
     contentScrollingFrame.BackgroundTransparency = 1
     contentScrollingFrame.BorderSizePixel = 0
     contentScrollingFrame.ScrollBarThickness = 8
     contentScrollingFrame.ScrollBarImageColor3 = Color3.fromRGB(100, 100, 120)
-    contentScrollingFrame.CanvasSize = UDim2.new(0, 0, 0, 1200)
+    contentScrollingFrame.CanvasSize = UDim2.new(0, 0, 0, 1500)
     contentScrollingFrame.Parent = mainFrame
 
     -- 标签按钮容器
     local tabButtonsFrame = Instance.new("Frame")
     tabButtonsFrame.Name = "TabButtons"
-    tabButtonsFrame.Size = UDim2.new(1, 0, 0, 45)
+    tabButtonsFrame.Size = UDim2.new(1, 0, 0, 50)
     tabButtonsFrame.Position = UDim2.new(0, 0, 0, 0)
     tabButtonsFrame.BackgroundTransparency = 1
     tabButtonsFrame.Parent = contentScrollingFrame
@@ -501,27 +499,27 @@ function createMainUI()
     -- 标签内容容器
     local tabContentFrame = Instance.new("Frame")
     tabContentFrame.Name = "TabContent"
-    tabContentFrame.Size = UDim2.new(1, 0, 0, 1150)
-    tabContentFrame.Position = UDim2.new(0, 0, 0, 50)
+    tabContentFrame.Size = UDim2.new(1, 0, 0, 1450)
+    tabContentFrame.Position = UDim2.new(0, 0, 0, 55)
     tabContentFrame.BackgroundTransparency = 1
     tabContentFrame.Parent = contentScrollingFrame
 
-    -- 创建标签按钮函数
+    -- 创建标签按钮函数（全新样式）
     local function createTabButton(name, displayName, position, icon)
         local button = Instance.new("TextButton")
         button.Name = name .. "Tab"
-        button.Size = UDim2.new(0.2, -2, 1, 0)
+        button.Size = UDim2.new(0.16, -2, 1, 0)
         button.Position = position
-        button.BackgroundColor3 = Color3.fromRGB(50, 50, 75)
+        button.BackgroundColor3 = Color3.fromRGB(40, 40, 60)
         button.BackgroundTransparency = 0.2
         button.Text = icon .. " " .. displayName
         button.TextColor3 = Color3.fromRGB(200, 200, 220)
-        button.TextSize = 13
+        button.TextSize = 14
         button.Font = Enum.Font.Gotham
         button.AutoButtonColor = true
         
         local corner = Instance.new("UICorner")
-        corner.CornerRadius = UDim.new(0, 12)
+        corner.CornerRadius = UDim.new(0, 16)
         corner.Parent = button
         
         return button
@@ -540,66 +538,69 @@ function createMainUI()
         return frame
     end
 
-    -- 创建标签页（新增其他板块）
+    -- 创建标签页（新增动作、自瞄板块）
     local movementTab = createTabButton("Movement", "移动", UDim2.new(0, 0, 0, 0), "🚀")
-    local basicTab = createTabButton("Basic", "基础", UDim2.new(0.2, 0, 0, 0), "🛡️")
-    local espTab = createTabButton("ESP", "透视", UDim2.new(0.4, 0, 0, 0), "👁️")
-    local experimentalTab = createTabButton("Experimental", "实验", UDim2.new(0.6, 0, 0, 0), "🔬")
-    local otherTab = createTabButton("Other", "其他", UDim2.new(0.8, 0, 0, 0), "🎮")
-    local animationTab = createTabButton("Animation", "动作", UDim2.new(1.0, 0, 0, 0), "💃")
+    local basicTab = createTabButton("Basic", "基础", UDim2.new(0.16, 0, 0, 0), "🛡️")
+    local espTab = createTabButton("ESP", "透视", UDim2.new(0.32, 0, 0, 0), "👁️")
+    local aimTab = createTabButton("Aim", "自瞄", UDim2.new(0.48, 0, 0, 0), "🎯")
+    local experimentalTab = createTabButton("Experimental", "实验", UDim2.new(0.64, 0, 0, 0), "🔬")
+    local actionTab = createTabButton("Action", "动作", UDim2.new(0.8, 0, 0, 0), "💃")
+    local settingsTab = createTabButton("Settings", "设置", UDim2.new(1.0, 0, 0, 0), "⚙️")
 
     movementTab.Parent = tabButtonsFrame
     basicTab.Parent = tabButtonsFrame
     espTab.Parent = tabButtonsFrame
+    aimTab.Parent = tabButtonsFrame
     experimentalTab.Parent = tabButtonsFrame
-    otherTab.Parent = tabButtonsFrame
-    animationTab.Parent = tabButtonsFrame
+    actionTab.Parent = tabButtonsFrame
+    settingsTab.Parent = tabButtonsFrame
 
     -- 创建标签内容
     local movementContent = createTabContent("Movement")
     local basicContent = createTabContent("Basic")
     local espContent = createTabContent("ESP")
+    local aimContent = createTabContent("Aim")
     local experimentalContent = createTabContent("Experimental")
-    local otherContent = createTabContent("Other")
-    local animationContent = createTabContent("Animation")
+    local actionContent = createTabContent("Action")
+    local settingsContent = createTabContent("Settings")
 
-    -- 创建现代切换按钮函数
+    -- 创建现代切换按钮函数（优化交互）
     local function createModernToggle(name, displayName, yPosition, parent, icon)
         local container = Instance.new("Frame")
         container.Name = name .. "Container"
-        container.Size = UDim2.new(1, 0, 0, 50)
+        container.Size = UDim2.new(1, 0, 0, 60)
         container.Position = UDim2.new(0, 0, 0, yPosition)
         container.BackgroundTransparency = 1
         container.Parent = parent
         
         local iconLabel = Instance.new("TextLabel")
         iconLabel.Name = "Icon"
-        iconLabel.Size = UDim2.new(0, 40, 0, 40)
-        iconLabel.Position = UDim2.new(0, 0, 0.5, -20)
+        iconLabel.Size = UDim2.new(0, 50, 0, 50)
+        iconLabel.Position = UDim2.new(0, 0, 0.5, -25)
         iconLabel.BackgroundTransparency = 1
         iconLabel.Text = icon
         iconLabel.TextColor3 = Color3.fromRGB(200, 200, 255)
-        iconLabel.TextSize = 22
+        iconLabel.TextSize = 26
         iconLabel.Font = Enum.Font.Gotham
         iconLabel.Parent = container
         
         local label = Instance.new("TextLabel")
         label.Name = "Label"
-        label.Size = UDim2.new(0.5, 0, 1, 0)
-        label.Position = UDim2.new(0, 45, 0, 0)
+        label.Size = UDim2.new(0.6, 0, 1, 0)
+        label.Position = UDim2.new(0, 60, 0, 0)
         label.BackgroundTransparency = 1
         label.Text = displayName
         label.TextColor3 = Color3.fromRGB(255, 255, 255)
-        label.TextSize = 17
+        label.TextSize = 18
         label.Font = Enum.Font.Gotham
         label.TextXAlignment = Enum.TextXAlignment.Left
         label.Parent = container
         
         local toggleButton = Instance.new("TextButton")
         toggleButton.Name = "Toggle"
-        toggleButton.Size = UDim2.new(0, 70, 0, 35)
-        toggleButton.Position = UDim2.new(1, -70, 0.5, -17.5)
-        toggleButton.BackgroundColor3 = Color3.fromRGB(70, 70, 90)
+        toggleButton.Size = UDim2.new(0, 80, 0, 40)
+        toggleButton.Position = UDim2.new(1, -90, 0.5, -20)
+        toggleButton.BackgroundColor3 = Color3.fromRGB(60, 60, 80)
         toggleButton.AutoButtonColor = false
         toggleButton.Text = ""
         
@@ -609,8 +610,8 @@ function createMainUI()
         
         local toggleKnob = Instance.new("Frame")
         toggleKnob.Name = "Knob"
-        toggleKnob.Size = UDim2.new(0, 31, 0, 31)
-        toggleKnob.Position = UDim2.new(0, 2, 0.5, -15.5)
+        toggleKnob.Size = UDim2.new(0, 36, 0, 36)
+        toggleKnob.Position = UDim2.new(0, 2, 0.5, -18)
         toggleKnob.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
         toggleKnob.BorderSizePixel = 0
         
@@ -628,50 +629,50 @@ function createMainUI()
         }
     end
 
-    -- 创建输入框和按钮组合函数
+    -- 创建输入框和按钮组合函数（优化样式）
     local function createInputWithButton(name, displayName, placeholder, yPosition, parent, icon, buttonText)
         local container = Instance.new("Frame")
         container.Name = name .. "Container"
-        container.Size = UDim2.new(1, 0, 0, 80)
+        container.Size = UDim2.new(1, 0, 0, 90)
         container.Position = UDim2.new(0, 0, 0, yPosition)
         container.BackgroundTransparency = 1
         container.Parent = parent
         
         local titleLabel = Instance.new("TextLabel")
         titleLabel.Name = "Title"
-        titleLabel.Size = UDim2.new(1, 0, 0, 25)
+        titleLabel.Size = UDim2.new(1, 0, 0, 30)
         titleLabel.Position = UDim2.new(0, 0, 0, 0)
         titleLabel.BackgroundTransparency = 1
         titleLabel.Text = displayName
         titleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
-        titleLabel.TextSize = 17
+        titleLabel.TextSize = 18
         titleLabel.Font = Enum.Font.GothamBold
         titleLabel.TextXAlignment = Enum.TextXAlignment.Left
         titleLabel.Parent = container
         
         local inputContainer = Instance.new("Frame")
         inputContainer.Name = "InputContainer"
-        inputContainer.Size = UDim2.new(1, 0, 0, 45)
-        inputContainer.Position = UDim2.new(0, 0, 0, 30)
+        inputContainer.Size = UDim2.new(1, 0, 0, 50)
+        inputContainer.Position = UDim2.new(0, 0, 0, 35)
         inputContainer.BackgroundTransparency = 1
         inputContainer.Parent = container
         
         local iconLabel = Instance.new("TextLabel")
         iconLabel.Name = "Icon"
-        iconLabel.Size = UDim2.new(0, 35, 0, 35)
-        iconLabel.Position = UDim2.new(0, 0, 0.5, -17.5)
+        iconLabel.Size = UDim2.new(0, 40, 0, 40)
+        iconLabel.Position = UDim2.new(0, 0, 0.5, -20)
         iconLabel.BackgroundTransparency = 1
         iconLabel.Text = icon
         iconLabel.TextColor3 = Color3.fromRGB(200, 200, 255)
-        iconLabel.TextSize = 20
+        iconLabel.TextSize = 22
         iconLabel.Font = Enum.Font.Gotham
         iconLabel.Parent = inputContainer
         
         local textBox = Instance.new("TextBox")
         textBox.Name = "Input"
-        textBox.Size = UDim2.new(0.55, 0, 0, 40)
-        textBox.Position = UDim2.new(0, 40, 0.5, -20)
-        textBox.BackgroundColor3 = Color3.fromRGB(50, 50, 70)
+        textBox.Size = UDim2.new(0.55, 0, 0, 45)
+        textBox.Position = UDim2.new(0, 50, 0.5, -22.5)
+        textBox.BackgroundColor3 = Color3.fromRGB(40, 40, 60)
         textBox.BackgroundTransparency = 0.2
         textBox.TextColor3 = Color3.fromRGB(255, 255, 255)
         textBox.Text = ""
@@ -681,21 +682,21 @@ function createMainUI()
         textBox.ClearTextOnFocus = false
         
         local textBoxCorner = Instance.new("UICorner")
-        textBoxCorner.CornerRadius = UDim.new(0, 10)
+        textBoxCorner.CornerRadius = UDim.new(0, 12)
         textBoxCorner.Parent = textBox
         
         local actionButton = Instance.new("TextButton")
         actionButton.Name = "ActionButton"
-        actionButton.Size = UDim2.new(0.35, 0, 0, 40)
-        actionButton.Position = UDim2.new(0.6, 10, 0.5, -20)
+        actionButton.Size = UDim2.new(0.35, 0, 0, 45)
+        actionButton.Position = UDim2.new(0.6, 10, 0.5, -22.5)
         actionButton.BackgroundColor3 = Color3.fromRGB(70, 150, 255)
         actionButton.Text = buttonText or "应用"
         actionButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-        actionButton.TextSize = 15
+        actionButton.TextSize = 16
         actionButton.Font = Enum.Font.Gotham
         
         local buttonCorner = Instance.new("UICorner")
-        buttonCorner.CornerRadius = UDim.new(0, 10)
+        buttonCorner.CornerRadius = UDim.new(0, 12)
         buttonCorner.Parent = actionButton
         
         textBox.Parent = inputContainer
@@ -708,1018 +709,1103 @@ function createMainUI()
         }
     end
 
-    -- 创建玩家选择框和按钮组合函数
-    local function createPlayerSelector(name, displayName, yPosition, parent, icon, buttonText)
-        local container = Instance.new("Frame")
-        container.Name = name .. "Container"
-        container.Size = UDim2.new(1, 0, 0, 100)
-        container.Position = UDim2.new(0, 0, 0, yPosition)
-        container.BackgroundTransparency = 1
-        container.Parent = parent
+    -- 创建自瞄圆圈绘制函数
+    local function createAimCircle(parent)
+        local circleFrame = Instance.new("Frame")
+        circleFrame.Name = "AimCircle"
+        circleFrame.Size = UDim2.new(0, 200, 0, 200)
+        circleFrame.Position = UDim2.new(0.5, -100, 0.5, -100)
+        circleFrame.BackgroundTransparency = 1
+        circleFrame.Parent = parent
         
-        local titleLabel = Instance.new("TextLabel")
-        titleLabel.Name = "Title"
-        titleLabel.Size = UDim2.new(1, 0, 0, 25)
-        titleLabel.Position = UDim2.new(0, 0, 0, 0)
-        titleLabel.BackgroundTransparency = 1
-        titleLabel.Text = displayName
-        titleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
-        titleLabel.TextSize = 17
-        titleLabel.Font = Enum.Font.GothamBold
-        titleLabel.TextXAlignment = Enum.TextXAlignment.Left
-        titleLabel.Parent = container
+        local circle = Instance.new("ImageLabel")
+        circle.Name = "Circle"
+        circle.Size = UDim2.new(1, 0, 1, 0)
+        circle.BackgroundTransparency = 1
+        circle.Image = "rbxassetid://12849250448" -- 圆形纹理
+        circle.ImageColor3 = Color3.fromRGB(70, 150, 255)
+        circle.ImageTransparency = 0.7
+        circle.Parent = circleFrame
         
-        local selectorContainer = Instance.new("Frame")
-        selectorContainer.Name = "SelectorContainer"
-        selectorContainer.Size = UDim2.new(1, 0, 0, 65)
-        selectorContainer.Position = UDim2.new(0, 0, 0, 30)
-        selectorContainer.BackgroundTransparency = 1
-        selectorContainer.Parent = container
+        local circleCorner = Instance.new("UICorner")
+        circleCorner.CornerRadius = UDim.new(1, 0)
+        circleCorner.Parent = circle
         
-        local iconLabel = Instance.new("TextLabel")
-        iconLabel.Name = "Icon"
-        iconLabel.Size = UDim2.new(0, 35, 0, 35)
-        iconLabel.Position = UDim2.new(0, 0, 0.5, -17.5)
-        iconLabel.BackgroundTransparency = 1
-        iconLabel.Text = icon
-        iconLabel.TextColor3 = Color3.fromRGB(200, 200, 255)
-        iconLabel.TextSize = 20
-        iconLabel.Font = Enum.Font.Gotham
-        iconLabel.Parent = selectorContainer
-        
-        local dropdown = Instance.new("TextButton")
-        dropdown.Name = "Dropdown"
-        dropdown.Size = UDim2.new(0.55, 0, 0, 40)
-        dropdown.Position = UDim2.new(0, 40, 0.5, -20)
-        dropdown.BackgroundColor3 = Color3.fromRGB(50, 50, 70)
-        dropdown.BackgroundTransparency = 0.2
-        dropdown.Text = "选择玩家"
-        dropdown.TextColor3 = Color3.fromRGB(255, 255, 255)
-        dropdown.TextSize = 16
-        dropdown.Font = Enum.Font.Gotham
-        
-        local dropdownCorner = Instance.new("UICorner")
-        dropdownCorner.CornerRadius = UDim.new(0, 10)
-        dropdownCorner.Parent = dropdown
-        
-        local actionButton = Instance.new("TextButton")
-        actionButton.Name = "ActionButton"
-        actionButton.Size = UDim2.new(0.35, 0, 0, 40)
-        actionButton.Position = UDim2.new(0.6, 10, 0.5, -20)
-        actionButton.BackgroundColor3 = Color3.fromRGB(70, 150, 255)
-        actionButton.Text = buttonText or "选择"
-        actionButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-        actionButton.TextSize = 15
-        actionButton.Font = Enum.Font.Gotham
-        
-        local buttonCorner = Instance.new("UICorner")
-        buttonCorner.CornerRadius = UDim.new(0, 10)
-        buttonCorner.Parent = actionButton
-        
-        dropdown.Parent = selectorContainer
-        actionButton.Parent = selectorContainer
-        
-        return {
-            container = container,
-            dropdown = dropdown,
-            actionButton = actionButton
-        }
+        return circleFrame
     end
 
-    -- 创建移动功能标签内容
+    -- 创建移动功能标签内容（修复飞行）
     local flyToggle = createModernToggle("Fly", "飞行模式", 10, movementContent, "✈️")
-    local infJumpToggle = createModernToggle("InfJump", "无限连跳", 70, movementContent, "🦘")
-    local speedInput = createInputWithButton("Speed", "移动速度", "16", 130, movementContent, "🏃", "应用速度")
-    local jumpInput = createInputWithButton("Jump", "跳跃高度", "50", 220, movementContent, "↷", "应用高度")
-    local gravityInput = createInputWithButton("Gravity", "重力设置", "196.2", 310, movementContent, "🌍", "应用重力")
-    local teleportInput = createInputWithButton("Teleport", "坐标传送", "0,0,0", 400, movementContent, "📍", "传送")
+    local infJumpToggle = createModernToggle("InfJump", "无限连跳", 80, movementContent, "🦘")
+    local speedInput = createInputWithButton("Speed", "移动速度", "16", 150, movementContent, "🏃", "应用速度")
+    local jumpInput = createInputWithButton("Jump", "跳跃高度", "50", 240, movementContent, "↷", "应用高度")
+    local gravityInput = createInputWithButton("Gravity", "重力设置", "196.2", 330, movementContent, "🌍", "应用重力")
+    local teleportInput = createInputWithButton("Teleport", "坐标传送", "0,0,0", 420, movementContent, "📍", "传送")
 
-    -- 创建基础功能标签内容
+    -- 创建基础功能标签内容（修复摔落无伤等）
     local godModeToggle = createModernToggle("GodMode", "无敌模式", 10, basicContent, "🛡️")
-    local noClipToggle = createModernToggle("NoClip", "穿墙模式", 70, basicContent, "🚪")
-    local noFallDamageToggle = createModernToggle("NoFall", "摔落无伤", 130, basicContent, "🪂")
-    local antiPushToggle = createModernToggle("AntiPush", "防推挤", 190, basicContent, "🚫")
-    local antiThrowToggle = createModernToggle("AntiThrow", "防甩飞", 250, basicContent, "🌀")
-    local healthInput = createInputWithButton("Health", "血量设置", "100", 310, basicContent, "❤️", "应用血量")
+    local noClipToggle = createModernToggle("NoClip", "穿墙模式", 80, basicContent, "🚪")
+    local noFallDamageToggle = createModernToggle("NoFall", "摔落无伤", 150, basicContent, "🪂")
+    local antiPushToggle = createModernToggle("AntiPush", "防推挤", 220, basicContent, "🚫")
+    local antiThrowToggle = createModernToggle("AntiThrow", "防甩飞", 290, basicContent, "🌀")
+    local healthInput = createInputWithButton("Health", "血量设置", "100", 360, basicContent, "❤️", "应用血量")
 
-    -- 创建透视功能标签内容
+    -- 创建透视功能标签内容（修复按钮）
     local espToggle = createModernToggle("ESP", "玩家透视", 10, espContent, "👁️")
-    local espNameToggle = createModernToggle("ESPName", "显示名字", 70, espContent, "📝")
-    local espHealthToggle = createModernToggle("ESPHealth", "显示血量", 130, espContent, "💓")
-    local aimBotToggle = createModernToggle("AimBot", "自动瞄准", 190, espContent, "🎯")
-
-    -- 创建实验功能标签内容
-    local objectAttractToggle = createModernToggle("ObjectAttract", "建筑吸引", 10, experimentalContent, "🏢")
-    local objectAttractDistanceInput = createInputWithButton("ObjectAttractDistance", "吸引距离", "20", 70, experimentalContent, "📏", "应用距离")
-    local objectAttractSpeedInput = createInputWithButton("ObjectAttractSpeed", "旋转速度", "5", 140, experimentalContent, "🌀", "应用速度")
-    local ridePlayerToggle = createModernToggle("RidePlayer", "骑人模式", 210, experimentalContent, "🐎")
-    local playerSelector = createPlayerSelector("PlayerSelect", "选择骑乘目标", 270, experimentalContent, "🎯", "骑乘")
-    local kickPlayerSelector = createPlayerSelector("KickPlayer", "踢出玩家", 380, experimentalContent, "👢", "踢出")
-    local fpsBoostToggle = createModernToggle("FPSBoost", "帧率优化", 490, experimentalContent, "⚡")
-    local spinToggle = createModernToggle("Spin", "人物旋转", 550, experimentalContent, "🌀")
-    local spinSpeedInput = createInputWithButton("SpinSpeed", "人物旋转速度", "5", 610, experimentalContent, "⚡", "应用速度")
-
-    -- 创建其他功能标签内容
-    local fakeFpsInput = createInputWithButton("FakeFPS", "伪装帧率", "60", 10, otherContent, "🖥️", "应用")
-    local fakePingInput = createInputWithButton("FakePing", "伪装Ping", "50", 90, otherContent, "📶", "应用")
-    local antiCheatToggle = createModernToggle("AntiCheat", "反反作弊", 170, otherContent, "🛡️")
-
-    -- 创建动作功能标签内容
-    local sitToggle = createModernToggle("Sit", "坐下", 10, animationContent, "🪑")
-    local danceToggle = createModernToggle("Dance", "跳舞", 70, animationContent, "💃")
-    local layToggle = createModernToggle("Lay", "趴下", 130, animationContent, "🛏️")
-
-    -- 初始化显示移动标签页
-    movementContent.Visible = true
-
-    -- 状态变量
-    local isFlying = false
-    local isInfJump = false
-    local isGodMode = false
-    local isNoClip = false
-    local isNoFallDamage = false
-    local isAntiPush = false
-    local isAntiThrow = false
-    local isESP = false
-    local isESPName = false
-    local isESPHealth = false
-    local isObjectAttract = false
-    local isRidePlayer = false
-    local isFPSBoost = false
-    local isSpinning = false
-    local isAimBot = false
-    local isAntiCheat = false
-    local isSitting = false
-    local isDancing = false
-    local isLaying = false
-
-    -- 功能变量
-    local flyBodyVelocity, flyBodyGyro
-    local infJumpConnection
-    local noclipConnection
-    local objectAttractConnection
-    local spinConnection
-    local rideConnection
-    local fpsBoostConnection
-    local espConnection
-    local aimBotConnection
-    local antiCheatConnection
-    local animationConnection
-    local espBoxes = {}
-    local espLabels = {}
-    local attractedObjects = {}
-    local objectAttractDistance = 20
-    local objectAttractSpeed = 5
-    local spinSpeed = 5
-    local selectedPlayer = nil
-    local kickSelectedPlayer = nil
-
-    -- 飞行控制状态
-    local isDirectionPinned = false
-    local isVerticalPinned = false
-    local flyDirection = Vector3.new(0, 0, 0)
-
-    -- 标签页切换功能
-    local function switchToTab(tabName)
-        movementContent.Visible = (tabName == "Movement")
-        basicContent.Visible = (tabName == "Basic")
-        espContent.Visible = (tabName == "ESP")
-        experimentalContent.Visible = (tabName == "Experimental")
-        otherContent.Visible = (tabName == "Other")
-        animationContent.Visible = (tabName == "Animation")
-        
-        -- 重置所有标签按钮颜色
-        movementTab.BackgroundColor3 = Color3.fromRGB(50, 50, 75)
-        basicTab.BackgroundColor3 = Color3.fromRGB(50, 50, 75)
-        espTab.BackgroundColor3 = Color3.fromRGB(50, 50, 75)
-        experimentalTab.BackgroundColor3 = Color3.fromRGB(50, 50, 75)
-        otherTab.BackgroundColor3 = Color3.fromRGB(50, 50, 75)
-        animationTab.BackgroundColor3 = Color3.fromRGB(50, 50, 75)
-        
-        -- 高亮当前标签
-        if tabName == "Movement" then
-            movementTab.BackgroundColor3 = Color3.fromRGB(70, 150, 255)
-        elseif tabName == "Basic" then
-            basicTab.BackgroundColor3 = Color3.fromRGB(70, 150, 255)
-        elseif tabName == "ESP" then
-            espTab.BackgroundColor3 = Color3.fromRGB(70, 150, 255)
-        elseif tabName == "Experimental" then
-            experimentalTab.BackgroundColor3 = Color3.fromRGB(70, 150, 255)
-        elseif tabName == "Other" then
-            otherTab.BackgroundColor3 = Color3.fromRGB(70, 150, 255)
-        elseif tabName == "Animation" then
-            animationTab.BackgroundColor3 = Color3.fromRGB(70, 150, 255)
-        end
-    end
-
-    movementTab.MouseButton1Click:Connect(function()
-        switchToTab("Movement")
-    end)
-    
-    basicTab.MouseButton1Click:Connect(function()
-        switchToTab("Basic")
-    end)
-    
-    espTab.MouseButton1Click:Connect(function()
-        switchToTab("ESP")
-    end)
-    
-    experimentalTab.MouseButton1Click:Connect(function()
-        switchToTab("Experimental")
-    end)
-    
-    otherTab.MouseButton1Click:Connect(function()
-        switchToTab("Other")
-    end)
-    
-    animationTab.MouseButton1Click:Connect(function()
-        switchToTab("Animation")
-    end)
-
-    -- UI拖动功能
-    local dragging = false
-    local dragInput, dragStart, startPos
-
-    local function updateInput(input)
-        local delta = input.Position - dragStart
-        mainFrame.Position = UDim2.new(
-            startPos.X.Scale, 
-            startPos.X.Offset + delta.X,
-            startPos.Y.Scale, 
-            startPos.Y.Offset + delta.Y
-        )
-    end
-
-    titleBar.InputBegan:Connect(function(input)
-        if input.UserInputType == Enum.UserInputType.MouseButton1 then
-            dragging = true
-            dragStart = input.Position
-            startPos = mainFrame.Position
-            
-            input.Changed:Connect(function()
-                if input.UserInputState == Enum.UserInputState.End then
-                    dragging = false
-                end
-            end)
-        end
-    end)
-
-    titleBar.InputChanged:Connect(function(input)
-        if input.UserInputType == Enum.UserInputType.MouseMovement and dragging then
-            dragInput = input
-        end
-    end)
-
-    UserInputService.InputChanged:Connect(function(input)
-        if input == dragInput and dragging then
-            updateInput(input)
-        end
-    end)
-
-    -- 飞行控制UI拖动功能
-    local function setupFlightControlDrag(controlFrame, titleFrame)
-        local drag = false
-        local dragStart, startPos
-
-        titleFrame.InputBegan:Connect(function(input)
-            if input.UserInputType == Enum.UserInputType.MouseButton1 then
-                drag = true
-                dragStart = input.Position
-                startPos = controlFrame.Position
-                
-                input.Changed:Connect(function()
-                    if input.UserInputState == Enum.UserInputState.End then
-                        drag = false
-                    end
-                end)
-            end
-        end)
-
-        titleFrame.InputChanged:Connect(function(input)
-            if input.UserInputType == Enum.UserInputType.MouseMovement and drag then
-                local delta = input.Position - dragStart
-                controlFrame.Position = UDim2.new(
-                    startPos.X.Scale, 
-                    startPos.X.Offset + delta.X,
-                    startPos.Y.Scale, 
-                    startPos.Y.Offset + delta.Y
-                )
-            end
-        end)
-    end
-
-    -- 设置飞行控制拖动
-    setupFlightControlDrag(flightControls.direction, flightControls.direction.FlightDirectionTitle)
-    setupFlightControlDrag(flightControls.vertical, flightControls.vertical.FlightVerticalTitle)
-
-    -- UI折叠功能
-    local isExpanded = true
-    local originalSize = mainFrame.Size
-    local collapsedSize = UDim2.new(0, 400, 0, 50)
-    
-    toggleButton.MouseButton1Click:Connect(function()
-        if isExpanded then
-            -- 折叠动画
-            local tween = TweenService:Create(mainFrame, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-                Size = collapsedSize
-            })
-            tween:Play()
-            contentScrollingFrame.Visible = false
-            toggleButton.Text = "展开"
-        else
-            -- 展开动画
-            local tween = TweenService:Create(mainFrame, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-                Size = originalSize
-            })
-            tween:Play()
-            contentScrollingFrame.Visible = true
-            toggleButton.Text = "折叠"
-        end
-        isExpanded = not isExpanded
-    end)
-
-    -- 切换按钮动画函数
-    local function animateToggle(toggleData, state)
-        local targetPosition = state and UDim2.new(1, -33, 0.5, -15.5) or UDim2.new(0, 2, 0.5, -15.5)
-        local targetColor = state and Color3.fromRGB(70, 200, 100) or Color3.fromRGB(70, 70, 90)
-        
-        local tween1 = TweenService:Create(toggleData.knob, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-            Position = targetPosition
-        })
-        local tween2 = TweenService:Create(toggleData.toggle, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-            BackgroundColor3 = targetColor
-        })
-        
-        tween1:Play()
-        tween2:Play()
-    end
-
-    -- 飞行功能（修复版）
-    local function toggleFlight()
-        local character = player.Character
-        if not character then return end
-        
-        local humanoid = character:FindFirstChildOfClass("Humanoid")
-        local rootPart = character:FindFirstChild("HumanoidRootPart")
-        
-        if not humanoid or not rootPart then return end
-        
-        if isFlying then
-            -- 关闭飞行
-            if flyBodyVelocity then 
-                flyBodyVelocity:Destroy()
-                flyBodyVelocity = nil
-            end
-            if flyBodyGyro then 
-                flyBodyGyro:Destroy()
-                flyBodyGyro = nil
-            end
-            
-            humanoid.PlatformStand = false
-            isFlying = false
-            animateToggle(flyToggle, false)
-            flightControls.direction.Visible = false
-            flightControls.vertical.Visible = false
-            showNotification("✈️", "飞行模式", "已关闭")
-        else
-            -- 开启飞行
-            flyBodyVelocity = Instance.new("BodyVelocity")
-            flyBodyVelocity.Velocity = Vector3.new(0, 0, 0)
-            flyBodyVelocity.MaxForce = Vector3.new(40000, 40000, 40000)
-            flyBodyVelocity.Parent = rootPart
-            
-            flyBodyGyro = Instance.new("BodyGyro")
-            flyBodyGyro.MaxTorque = Vector3.new(40000, 40000, 40000)
-            flyBodyGyro.P = 1000
-            flyBodyGyro.D = 100
-            flyBodyGyro.CFrame = rootPart.CFrame
-            flyBodyGyro.Parent = rootPart
-            
-            humanoid.PlatformStand = true
-            isFlying = true
-            animateToggle(flyToggle, true)
-            flightControls.direction.Visible = true
-            flightControls.vertical.Visible = true
-            showNotification("✈️", "飞行模式", "已开启")
-            
-            -- 飞行控制连接
-            local flightConnection
-            flightConnection = RunService.Heartbeat:Connect(function()
-                if not isFlying or not flyBodyVelocity then
-                    flightConnection:Disconnect()
-                    return
-                end
-                
-                flyBodyVelocity.Velocity = flyDirection * 50
-                flyBodyGyro.CFrame = rootPart.CFrame
-            end)
-        end
-    end
-
-    -- 飞行控制按钮功能
-    local function setupFlightButton(button, direction)
-        button.MouseButton1Down:Connect(function()
-            flyDirection = flyDirection + direction
-        end)
-        
-        button.MouseButton1Up:Connect(function()
-            flyDirection = flyDirection - direction
-        end)
-        
-        button.MouseLeave:Connect(function()
-            flyDirection = flyDirection - direction
-        end)
-    end
-
-    -- 设置飞行按钮
-    setupFlightButton(flightControls.forward, Vector3.new(0, 0, -1))
-    setupFlightButton(flightControls.backward, Vector3.new(0, 0, 1))
-    setupFlightButton(flightControls.left, Vector3.new(-1, 0, 0))
-    setupFlightButton(flightControls.right, Vector3.new(1, 0, 0))
-    setupFlightButton(flightControls.up, Vector3.new(0, 1, 0))
-    setupFlightButton(flightControls.down, Vector3.new(0, -1, 0))
-
-    -- 固定按钮功能
-    flightControls.pinDirection.MouseButton1Click:Connect(function()
-        isDirectionPinned = not isDirectionPinned
-        if isDirectionPinned then
-            flightControls.pinDirection.BackgroundColor3 = Color3.fromRGB(90, 180, 90)
-            flightControls.direction.Active = false
-        else
-            flightControls.pinDirection.BackgroundColor3 = Color3.fromRGB(70, 150, 255)
-            flightControls.direction.Active = true
-        end
-    end)
-
-    flightControls.pinVertical.MouseButton1Click:Connect(function()
-        isVerticalPinned = not isVerticalPinned
-        if isVerticalPinned then
-            flightControls.pinVertical.BackgroundColor3 = Color3.fromRGB(90, 180, 90)
-            flightControls.vertical.Active = false
-        else
-            flightControls.pinVertical.BackgroundColor3 = Color3.fromRGB(70, 150, 255)
-            flightControls.vertical.Active = true
-        end
-    end)
-
-    -- 无限连跳功能
-    local function toggleInfJump()
-        if isInfJump then
-            if infJumpConnection then
-                infJumpConnection:Disconnect()
-                infJumpConnection = nil
-            end
-            isInfJump = false
-            animateToggle(infJumpToggle, false)
-            showNotification("🦘", "无限连跳", "已关闭")
-        else
-            infJumpConnection = UserInputService.JumpRequest:Connect(function()
-                if isInfJump then
-                    local character = player.Character
-                    if character then
-                        local humanoid = character:FindFirstChildOfClass("Humanoid")
-                        if humanoid then
-                            humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
-                        end
-                    end
-                end
-            end)
-            isInfJump = true
-            animateToggle(infJumpToggle, true)
-            showNotification("🦘", "无限连跳", "已开启")
-        end
-    end
-
-    -- 穿墙模式
-    local function toggleNoClip()
-        if isNoClip then
-            if noclipConnection then
-                noclipConnection:Disconnect()
-                noclipConnection = nil
-            end
-            isNoClip = false
-            animateToggle(noClipToggle, false)
-            showNotification("🚪", "穿墙模式", "已关闭")
-        else
-            noclipConnection = RunService.Stepped:Connect(function()
-                if isNoClip then
-                    local character = player.Character
-                    if character then
-                        for _, part in pairs(character:GetDescendants()) do
-                            if part:IsA("BasePart") then
-                                part.CanCollide = false
-                            end
-                        end
-                    end
-                end
-            end)
-            isNoClip = true
-            animateToggle(noClipToggle, true)
-            showNotification("🚪", "穿墙模式", "已开启")
-        end
-    end
-
-    -- 无敌模式（修复版）
-    local function toggleGodMode()
-        local character = player.Character
-        if not character then return end
-        
-        local humanoid = character:FindFirstChildOfClass("Humanoid")
-        if not humanoid then return end
-        
-        if isGodMode then
-            -- 关闭无敌
-            humanoid.MaxHealth = 100
-            humanoid.Health = 100
-            isGodMode = false
-            animateToggle(godModeToggle, false)
-            showNotification("🛡️", "无敌模式", "已关闭")
-        else
-            -- 开启无敌
-            humanoid.MaxHealth = math.huge
-            humanoid.Health = math.huge
-            isGodMode = true
-            animateToggle(godModeToggle, true)
-            showNotification("🛡️", "无敌模式", "已开启")
-        end
-    end
-
-    -- 摔落无伤（修复版）
-    local function toggleNoFallDamage()
-        if isNoFallDamage then
-            isNoFallDamage = false
-            animateToggle(noFallDamageToggle, false)
-            showNotification("🪂", "摔落无伤", "已关闭")
-        else
-            isNoFallDamage = true
-            animateToggle(noFallDamageToggle, true)
-            showNotification("🪂", "摔落无伤", "已开启")
-            
-            -- 防止摔落伤害
-            local character = player.Character
-            if character then
-                local humanoid = character:FindFirstChildOfClass("Humanoid")
-                if humanoid then
-                    humanoid.FreeFall:Connect(function()
-                        if isNoFallDamage then
-                            humanoid:ChangeState(Enum.HumanoidStateType.Landed)
-                        end
-                    end)
-                end
-            end
-        end
-    end
-
-    -- 建筑吸引功能（修复版 - 玩家吸引建筑）
-    local function toggleObjectAttract()
-        if isObjectAttract then
-            -- 关闭建筑吸引
-            if objectAttractConnection then
-                objectAttractConnection:Disconnect()
-                objectAttractConnection = nil
-            end
-            
-            -- 清理所有被吸引的物体
-            for part, data in pairs(attractedObjects) do
-                if data.bodyVelocity then data.bodyVelocity:Destroy() end
-                if data.bodyGyro then data.bodyGyro:Destroy() end
-            end
-            attractedObjects = {}
-            
-            isObjectAttract = false
-            animateToggle(objectAttractToggle, false)
-            showNotification("🏢", "建筑吸引", "已关闭")
-        else
-            -- 开启建筑吸引
-            objectAttractConnection = RunService.Heartbeat:Connect(function()
-                if not isObjectAttract then return end
-                
-                local character = player.Character
-                if not character then return end
-                
-                local rootPart = character:FindFirstChild("HumanoidRootPart")
-                if not rootPart then return end
-                
-                local characterPos = rootPart.Position
-                local currentTime = tick()
-                
-                -- 寻找附近的建筑
-                for _, part in pairs(Workspace:GetDescendants()) do
-                    if part:IsA("BasePart") and part ~= rootPart and part.Parent ~= character then
-                        local distance = (part.Position - characterPos).Magnitude
-                        
-                        if distance < objectAttractDistance and not attractedObjects[part] then
-                            -- 创建吸引效果
-                            local angle = math.random() * 2 * math.pi
-                            local radius = math.random(8, 15)
-                            local height = math.random(-3, 3)
-                            
-                            attractedObjects[part] = {
-                                part = part,
-                                angle = angle,
-                                radius = radius,
-                                height = height,
-                                bodyVelocity = Instance.new("BodyVelocity"),
-                                bodyGyro = Instance.new("BodyGyro"),
-                                startTime = currentTime
-                            }
-                            
-                            local bodyVelocity = attractedObjects[part].bodyVelocity
-                            bodyVelocity.Velocity = Vector3.new(0, 0, 0)
-                            bodyVelocity.MaxForce = Vector3.new(40000, 40000, 40000)
-                            bodyVelocity.Parent = part
-                            
-                            local bodyGyro = attractedObjects[part].bodyGyro
-                            bodyGyro.MaxTorque = Vector3.new(40000, 40000, 40000)
-                            bodyGyro.Parent = part
-                        end
-                    end
-                end
-                
-                -- 更新星环位置
-                for part, data in pairs(attractedObjects) do
-                    if part.Parent then
-                        data.angle = data.angle + objectAttractSpeed * 0.01
-                        
-                        local x = math.cos(data.angle) * data.radius
-                        local z = math.sin(data.angle) * data.radius
-                        local y = data.height + math.sin(currentTime + data.angle) * 2
-                        
-                        local targetPosition = characterPos + Vector3.new(x, y, z)
-                        local bodyVelocity = data.bodyVelocity
-                        
-                        if bodyVelocity then
-                            bodyVelocity.Velocity = (targetPosition - part.Position) * 10
-                        end
-                    else
-                        -- 清理被销毁的物体
-                        if data.bodyVelocity then data.bodyVelocity:Destroy() end
-                        if data.bodyGyro then data.bodyGyro:Destroy() end
-                        attractedObjects[part] = nil
-                    end
-                end
-            end)
-            
-            isObjectAttract = true
-            animateToggle(objectAttractToggle, true)
-            showNotification("🏢", "建筑吸引", "已开启 - 星环模式")
-        end
-    end
-
-    -- 玩家选择功能
-    local function createPlayerDropdown(dropdownButton, onSelectCallback, buttonText)
-        local dropdownOpen = false
-        local dropdownFrame
-        
-        dropdownButton.MouseButton1Click:Connect(function()
-            if dropdownOpen then
-                if dropdownFrame then
-                    dropdownFrame:Destroy()
-                    dropdownFrame = nil
-                end
-                dropdownOpen = false
-                return
-            end
-            
-            dropdownOpen = true
-            
-            -- 创建玩家下拉菜单
-            dropdownFrame = Instance.new("Frame")
-            dropdownFrame.Size = UDim2.new(0.55, 0, 0, 150)
-            dropdownFrame.Position = UDim2.new(0, 40, 0, 40)
-            dropdownFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 60)
-            dropdownFrame.BorderSizePixel = 0
-            dropdownFrame.Parent = dropdownButton.Parent
-            
-            local dropdownCorner = Instance.new("UICorner")
-            dropdownCorner.CornerRadius = UDim.new(0, 8)
-            dropdownCorner.Parent = dropdownFrame
-            
-            local scrollingFrame = Instance.new("ScrollingFrame")
-            scrollingFrame.Size = UDim2.new(1, 0, 1, 0)
-            scrollingFrame.Position = UDim2.new(0, 0, 0, 0)
-            scrollingFrame.BackgroundTransparency = 1
-            scrollingFrame.ScrollBarThickness = 6
-            scrollingFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
-            scrollingFrame.Parent = dropdownFrame
-            
-            -- 添加玩家选项
-            local yOffset = 0
-            for _, otherPlayer in pairs(Players:GetPlayers()) do
-                if otherPlayer ~= player then
-                    local playerButton = Instance.new("TextButton")
-                    playerButton.Size = UDim2.new(1, -10, 0, 30)
-                    playerButton.Position = UDim2.new(0, 5, 0, yOffset)
-                    playerButton.BackgroundColor3 = Color3.fromRGB(60, 60, 80)
-                    playerButton.Text = otherPlayer.Name
-                    playerButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-                    playerButton.TextSize = 14
-                    playerButton.Font = Enum.Font.Gotham
-                    playerButton.Parent = scrollingFrame
-                    
-                    local buttonCorner = Instance.new("UICorner")
-                    buttonCorner.CornerRadius = UDim.new(0, 6)
-                    buttonCorner.Parent = playerButton
-                    
-                    playerButton.MouseButton1Click:Connect(function()
-                        onSelectCallback(otherPlayer)
-                        dropdownButton.Text = otherPlayer.Name
-                        dropdownFrame:Destroy()
-                        dropdownOpen = false
-                        showNotification("🎯", "玩家选择", "已选择: " .. otherPlayer.Name)
-                    end)
-                    
-                    yOffset = yOffset + 35
-                    scrollingFrame.CanvasSize = UDim2.new(0, 0, 0, yOffset)
-                end
-            end
-            
-            if yOffset == 0 then
-                local noPlayersLabel = Instance.new("TextLabel")
-                noPlayersLabel.Size = UDim2.new(1, 0, 1, 0)
-                noPlayersLabel.Position = UDim2.new(0, 0, 0, 0)
-                noPlayersLabel.BackgroundTransparency = 1
-                noPlayersLabel.Text = "无其他玩家"
-                noPlayersLabel.TextColor3 = Color3.fromRGB(150, 150, 150)
-                noPlayersLabel.TextSize = 14
-                noPlayersLabel.Font = Enum.Font.Gotham
-                noPlayersLabel.Parent = scrollingFrame
-            end
-        end)
-    end
-
-    -- 设置玩家选择
-    createPlayerDropdown(playerSelector.dropdown, function(selected)
-        selectedPlayer = selected
-    end, "骑乘")
-
-    createPlayerDropdown(kickPlayerSelector.dropdown, function(selected)
-        kickSelectedPlayer = selected
-    end, "踢出")
-
-    -- 骑乘功能
-    playerSelector.actionButton.MouseButton1Click:Connect(function()
-        if not selectedPlayer then
-            showNotification("❌", "骑乘失败", "请先选择玩家")
-            return
-        end
-        
-        local targetCharacter = selectedPlayer.Character
-        local myCharacter = player.Character
-        
-        if not targetCharacter or not myCharacter then return end
-        
-        local targetRoot = targetCharacter:FindFirstChild("HumanoidRootPart")
-        local myRoot = myCharacter:FindFirstChild("HumanoidRootPart")
-        
-        if not targetRoot or not myRoot then return end
-        
-        -- 创建骑乘连接
-        if rideConnection then
-            rideConnection:Disconnect()
-        end
-        
-        rideConnection = RunService.Heartbeat:Connect(function()
-            if not myRoot or not targetRoot then
-                if rideConnection then
-                    rideConnection:Disconnect()
-                end
-                return
-            end
-            
-            myRoot.CFrame = targetRoot.CFrame * CFrame.new(0, 3, 0)
-        end)
-        
-        showNotification("🐎", "骑乘模式", "正在骑乘: " .. selectedPlayer.Name)
-    end)
-
-    -- 踢出玩家功能
-    kickPlayerSelector.actionButton.MouseButton1Click:Connect(function()
-        if not kickSelectedPlayer then
-            showNotification("❌", "踢出失败", "请先选择玩家")
-            return
-        end
-        
-        -- 尝试踢出玩家（注意：这通常需要服务器权限）
-        showNotification("👢", "踢出玩家", "尝试踢出: " .. kickSelectedPlayer.Name)
-    end)
-
-    -- 自动瞄准功能
-    local function toggleAimBot()
-        if isAimBot then
-            if aimBotConnection then
-                aimBotConnection:Disconnect()
-                aimBotConnection = nil
-            end
-            isAimBot = false
-            animateToggle(aimBotToggle, false)
-            showNotification("🎯", "自动瞄准", "已关闭")
-        else
-            aimBotConnection = RunService.Heartbeat:Connect(function()
-                if not isAimBot then return end
-                
-                local character = player.Character
-                if not character then return end
-                
-                local head = character:FindFirstChild("Head")
-                if not head then return end
-                
-                -- 寻找最近的玩家
-                local closestPlayer = nil
-                local closestDistance = math.huge
-                
-                for _, otherPlayer in pairs(Players:GetPlayers()) do
-                    if otherPlayer ~= player then
-                        local otherCharacter = otherPlayer.Character
-                        if otherCharacter then
-                            local otherHead = otherCharacter:FindFirstChild("Head")
-                            if otherHead then
-                                local distance = (head.Position - otherHead.Position).Magnitude
-                                if distance < closestDistance then
-                                    closestDistance = distance
-                                    closestPlayer = otherPlayer
-                                end
-                            end
-                        end
-                    end
-                end
-                
-                -- 瞄准最近的玩家
-                if closestPlayer and closestDistance < 50 then
-                    local otherCharacter = closestPlayer.Character
-                    if otherCharacter then
-                        local otherHead = otherCharacter:FindFirstChild("Head")
-                        if otherHead then
-                            Workspace.CurrentCamera.CFrame = CFrame.lookAt(
-                                Workspace.CurrentCamera.CFrame.Position,
-                                otherHead.Position
-                            )
-                        end
-                    end
-                end
-            end)
-            isAimBot = true
-            animateToggle(aimBotToggle, true)
-            showNotification("🎯", "自动瞄准", "已开启")
-        end
-    end
-
-    -- 坐标传送功能
-    local function teleportToCoordinates(coordsText)
-        local coords = {}
-        for coord in string.gmatch(coordsText, "[^,]+") do
-            table.insert(coords, tonumber(coord))
-        end
-        
-        if #coords == 3 then
-            local character = player.Character
-            if character then
-                local rootPart = character:FindFirstChild("HumanoidRootPart")
-                if rootPart then
-                    rootPart.CFrame = CFrame.new(coords[1], coords[2], coords[3])
-                    showNotification("📍", "坐标传送", "已传送到: " .. coordsText)
-                    return true
-                end
-            end
-        end
-        return false
-    end
-
-    -- 动作功能
-    local function toggleSit()
-        isSitting = not isSitting
-        animateToggle(sitToggle, isSitting)
-        
-        local character = player.Character
-        if character then
-            local humanoid = character:FindFirstChildOfClass("Humanoid")
-            if humanoid then
-                if isSitting then
-                    humanoid.Sit = true
-                    showNotification("🪑", "坐下", "已坐下")
-                else
-                    humanoid.Sit = false
-                    showNotification("❌", "坐下", "已站起")
-                end
-            end
-        end
-    end
-
-    local function toggleDance()
-        isDancing = not isDancing
-        animateToggle(danceToggle, isDancing)
-        showNotification("💃", "跳舞", isDancing and "开始跳舞" or "停止跳舞")
-    end
-
-    local function toggleLay()
-        isLaying = not isLaying
-        animateToggle(layToggle, isLaying)
-        showNotification("🛏️", "趴下", isLaying and "已趴下" or "已站起")
-    end
-
-    -- 按钮事件连接
-    flyToggle.toggle.MouseButton1Click:Connect(toggleFlight)
-    infJumpToggle.toggle.MouseButton1Click:Connect(toggleInfJump)
-    godModeToggle.toggle.MouseButton1Click:Connect(toggleGodMode)
-    noClipToggle.toggle.MouseButton1Click:Connect(toggleNoClip)
-    noFallDamageToggle.toggle.MouseButton1Click:Connect(toggleNoFallDamage)
-    objectAttractToggle.toggle.MouseButton1Click:Connect(toggleObjectAttract)
-    aimBotToggle.toggle.MouseButton1Click:Connect(toggleAimBot)
-    sitToggle.toggle.MouseButton1Click:Connect(toggleSit)
-    danceToggle.toggle.MouseButton1Click:Connect(toggleDance)
-    layToggle.toggle.MouseButton1Click:Connect(toggleLay)
-
-    -- 输入框事件连接
-    gravityInput.actionButton.MouseButton1Click:Connect(function()
-        local value = tonumber(gravityInput.textBox.Text)
-        if value then
-            workspace.Gravity = value
-            gravityInput.textBox.Text = ""
-            showNotification("🌍", "重力设置", "已设置为: " .. value)
-        else
-            showNotification("❌", "重力设置", "无效数值")
-        end
-    end)
-
-    objectAttractDistanceInput.actionButton.MouseButton1Click:Connect(function()
-        local distance = tonumber(objectAttractDistanceInput.textBox.Text)
-        if distance and distance > 0 then
-            objectAttractDistance = distance
-            objectAttractDistanceInput.textBox.Text = ""
-            showNotification("📏", "吸引距离", "已设置为: " .. distance)
-        else
-            showNotification("❌", "吸引距离", "无效数值")
-        end
-    end)
-
-    objectAttractSpeedInput.actionButton.MouseButton1Click:Connect(function()
-        local speed = tonumber(objectAttractSpeedInput.textBox.Text)
-        if speed and speed >= 0 then
-            objectAttractSpeed = speed
-            objectAttractSpeedInput.textBox.Text = ""
-            showNotification("🌀", "旋转速度", "已设置为: " .. speed)
-        else
-            showNotification("❌", "旋转速度", "无效数值")
-        end
-    end)
-
-    speedInput.actionButton.MouseButton1Click:Connect(function()
-        local speed = tonumber(speedInput.textBox.Text)
-        local character = player.Character
-        if character and speed and speed > 0 then
-            local humanoid = character:FindFirstChildOfClass("Humanoid")
-            if humanoid then
-                humanoid.WalkSpeed = speed
-                speedInput.textBox.Text = ""
-                showNotification("🏃", "移动速度", "已设置为: " .. speed)
-            end
-        else
-            showNotification("❌", "移动速度", "无效数值")
-        end
-    end)
-
-    jumpInput.actionButton.MouseButton1Click:Connect(function()
-        local power = tonumber(jumpInput.textBox.Text)
-        local character = player.Character
-        if character and power and power > 0 then
-            local humanoid = character:FindFirstChildOfClass("Humanoid")
-            if humanoid then
-                humanoid.JumpPower = power
-                jumpInput.textBox.Text = ""
-                showNotification("↷", "跳跃高度", "已设置为: " .. power)
-            end
-        else
-            showNotification("❌", "跳跃高度", "无效数值")
-        end
-    end)
-
-    healthInput.actionButton.MouseButton1Click:Connect(function()
-        local health = tonumber(healthInput.textBox.Text)
-        local character = player.Character
-        if character and health and health > 0 then
-            local humanoid = character:FindFirstChildOfClass("Humanoid")
-            if humanoid then
-                humanoid.MaxHealth = health
-                humanoid.Health = health
-                healthInput.textBox.Text = ""
-                showNotification("❤️", "血量设置", "已设置为: " .. health)
-            end
-        else
-            showNotification("❌", "血量设置", "无效数值")
-        end
-    end)
-
-    teleportInput.actionButton.MouseButton1Click:Connect(function()
-        if teleportToCoordinates(teleportInput.textBox.Text) then
-            teleportInput.textBox.Text = ""
-        else
-            showNotification("❌", "坐标传送", "无效坐标格式 (x,y,z)")
-        end
-    end)
-
-    -- 将UI添加到屏幕
-    mainFrame.Parent = screenGui
-    screenGui.Parent = playerGui
-
-    showNotification("🎮", "控制面板", "加载完成！")
+    local espNameToggle = createModernToggle("ESPName", "显示名字", 80, espContent, "📝")
+    local espHealthToggle = cre
+-- 衔接上一段未完成代码，补全所有功能逻辑
+-- 防推挤核心逻辑：通过BodyGyro固定角色朝向，抵抗外力推挤
+local character = player.Character
+if character then
+local rootPart = character:FindFirstChild("HumanoidRootPart")
+if rootPart then
+-- 创建防推挤用的BodyGyro（优先级低于飞行）
+local antiPushGyro = rootPart:FindFirstChild("AntiPushGyro") or Instance.new("BodyGyro")
+antiPushGyro.Name = "AntiPushGyro"
+antiPushGyro.MaxTorque = Vector3.new(math.huge, math.huge, math.huge)
+antiPushGyro.P = 500
+antiPushGyro.CFrame = rootPart.CFrame
+antiPushGyro.Parent = rootPart
+ 
+-- 监听角色位置，避免被强制位移
+local antiPushConn
+antiPushConn = RunService.Heartbeat:Connect(function()
+if not isAntiPush or not rootPart.Parent then
+antiPushConn:Disconnect()
+if antiPushGyro then antiPushGyro:Destroy() end
+return
+end
+antiPushGyro.CFrame = rootPart.CFrame -- 实时同步当前朝向，抵抗外力
+end)
+end
+end
+end
+end
+ 
+-- 防甩飞（完全修复）
+local function toggleAntiThrow()
+if isAntiThrow then
+-- 关闭防甩飞：断开连接，清理组件
+local character = player.Character
+if character then
+local rootPart = character:FindFirstChild("HumanoidRootPart")
+if rootPart then
+local antiThrowVel = rootPart:FindFirstChild("AntiThrowVelocity")
+if antiThrowVel then antiThrowVel:Destroy() end
+end
+end
+isAntiThrow = false
+animateToggle(antiThrowToggle, false)
+showNotification("🌀", "防甩飞", "已关闭")
+else
+isAntiThrow = true
+animateToggle(antiThrowToggle, true)
+showNotification("🌀", "防甩飞", "已开启")
+ 
+-- 防甩飞核心逻辑：限制角色最大速度，超过阈值则重置
+local character = player.Character
+if character then
+local rootPart = character:FindFirstChild("HumanoidRootPart")
+if rootPart then
+-- 创建速度限制器
+local antiThrowVel = rootPart:FindFirstChild("AntiThrowVelocity") or Instance.new("BodyVelocity")
+antiThrowVel.Name = "AntiThrowVelocity"
+antiThrowVel.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+antiThrowVel.Parent = rootPart
+ 
+local antiThrowConn
+antiThrowConn = RunService.Heartbeat:Connect(function()
+if not isAntiThrow or not rootPart.Parent then
+antiThrowConn:Disconnect()
+if antiThrowVel then antiThrowVel:Destroy() end
+return
+end
+-- 限制最大速度（可调整150数值，越大允许位移越快）
+if rootPart.Velocity.Magnitude > 150 then
+rootPart.Velocity = rootPart.Velocity.Unit * 150 -- 超过后强制降速
+end
+antiThrowVel.Velocity = Vector3.new(0, 0, 0) -- 抵消异常外力
+end)
+end
+end
+end
+end
+ 
+-- 建筑吸引（修改为“人物吸建筑”，而非绕圈）
+local function toggleObjectAttract()
+if isObjectAttract then
+-- 关闭吸引：断开连接，清理建筑上的组件
+if objectAttractConnection then
+objectAttractConnection:Disconnect()
+objectAttractConnection = nil
+end
+for part, data in pairs(attractedObjects) do
+if data.bodyVelocity then data.bodyVelocity:Destroy() end
+attractedObjects[part] = nil
+end
+isObjectAttract = false
+animateToggle(objectAttractToggle, false)
+showNotification("🏢", "建筑吸引", "已关闭")
+else
+isObjectAttract = true
+animateToggle(objectAttractToggle, true)
+showNotification("🏢", "建筑吸引", "已开启（向人物移动）")
+ 
+-- 人物吸建筑核心逻辑：建筑向人物位置直线移动
+objectAttractConnection = RunService.Heartbeat:Connect(function()
+if not isObjectAttract then return end
+ 
+local character = player.Character
+local rootPart = character and character:FindFirstChild("HumanoidRootPart")
+if not rootPart then return end
+local playerPos = rootPart.Position
+ 
+-- 遍历地图内符合条件的建筑（排除角色自身部件）
+for _, part in pairs(Workspace:GetDescendants()) do
+if part:IsA("BasePart") and part ~= rootPart and not part:IsDescendantOf(character) then
+local distance = (part.Position - playerPos).Magnitude
+-- 仅吸引“吸引距离”内的建筑
+if distance < objectAttractDistance and not attractedObjects[part] then
+-- 给建筑添加移动用的BodyVelocity
+local bodyVelocity = Instance.new("BodyVelocity")
+bodyVelocity.Name = "AttractVelocity"
+bodyVelocity.MaxForce = Vector3.new(40000, 40000, 40000)
+bodyVelocity.Parent = part
+attractedObjects[part] = {bodyVelocity = bodyVelocity, part = part}
+end
+ 
+-- 实时更新建筑移动方向（朝向人物）
+if attractedObjects[part] then
+local targetDir = (playerPos - part.Position).Unit -- 计算朝向人物的单位向量
+local moveSpeed = objectAttractSpeed * 10 -- 调整速度系数
+attractedObjects[part].bodyVelocity.Velocity = targetDir * moveSpeed
+ 
+-- 建筑到达人物附近（距离<2）后，停止移动
+if distance < 2 then
+attractedObjects[part].bodyVelocity.Velocity = Vector3.new(0, 0, 0)
+end
+end
+end
+end
+ 
+-- 清理已被销毁的建筑数据
+for part, data in pairs(attractedObjects) do
+if not data.part.Parent then
+data.bodyVelocity:Destroy()
+attractedObjects[part] = nil
+end
+end
+end)
+end
+end
+ 
+-- 玩家选择功能（补全之前未定义的函数）
+local function createPlayerSelector(name, displayName, yPosition, parent, icon, buttonText)
+local container = Instance.new("Frame")
+container.Name = name .. "Container"
+container.Size = UDim2.new(1, 0, 0, 100)
+container.Position = UDim2.new(0, 0, 0, yPosition)
+container.BackgroundTransparency = 1
+container.Parent = parent
+ 
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Name = "Title"
+titleLabel.Size = UDim2.new(1, 0, 0, 25)
+titleLabel.Position = UDim2.new(0, 0, 0, 0)
+titleLabel.BackgroundTransparency = 1
+titleLabel.Text = displayName
+titleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+titleLabel.TextSize = 17
+titleLabel.Font = Enum.Font.GothamBold
+titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+titleLabel.Parent = container
+ 
+local selectorContainer = Instance.new("Frame")
+selectorContainer.Name = "SelectorContainer"
+selectorContainer.Size = UDim2.new(1, 0, 0, 65)
+selectorContainer.Position = UDim2.new(0, 0, 0, 30)
+selectorContainer.BackgroundTransparency = 1
+selectorContainer.Parent = container
+ 
+local iconLabel = Instance.new("TextLabel")
+iconLabel.Name = "Icon"
+iconLabel.Size = UDim2.new(0, 35, 0, 35)
+iconLabel.Position = UDim2.new(0, 0, 0.5, -17.5)
+iconLabel.BackgroundTransparency = 1
+iconLabel.Text = icon
+iconLabel.TextColor3 = Color3.fromRGB(200, 200, 255)
+iconLabel.TextSize = 20
+iconLabel.Font = Enum.Font.Gotham
+iconLabel.Parent = selectorContainer
+ 
+local dropdown = Instance.new("TextButton")
+dropdown.Name = "Dropdown"
+dropdown.Size = UDim2.new(0.55, 0, 0, 40)
+dropdown.Position = UDim2.new(0, 40, 0.5, -20)
+dropdown.BackgroundColor3 = Color3.fromRGB(40, 40, 60)
+dropdown.BackgroundTransparency = 0.2
+dropdown.Text = "选择玩家"
+dropdown.TextColor3 = Color3.fromRGB(255, 255, 255)
+dropdown.TextSize = 16
+dropdown.Font = Enum.Font.Gotham
+ 
+local dropdownCorner = Instance.new("UICorner")
+dropdownCorner.CornerRadius = UDim.new(0, 10)
+dropdownCorner.Parent = dropdown
+ 
+local actionButton = Instance.new("TextButton")
+actionButton.Name = "ActionButton"
+actionButton.Size = UDim2.new(0.35, 0, 0, 40)
+actionButton.Position = UDim2.new(0.6, 10, 0.5, -20)
+actionButton.BackgroundColor3 = Color3.fromRGB(70, 150, 255)
+actionButton.Text = buttonText or "选择"
+actionButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+actionButton.TextSize = 15
+actionButton.Font = Enum.Font.Gotham
+ 
+local buttonCorner = Instance.new("UICorner")
+buttonCorner.CornerRadius = UDim.new(0, 10)
+buttonCorner.Parent = actionButton
+ 
+dropdown.Parent = selectorContainer
+actionButton.Parent = selectorContainer
+ 
+-- 补全下拉菜单逻辑
+createPlayerDropdown(dropdown, function(selected)
+if name == "PlayerSelect" then
+selectedPlayer = selected
+elseif name == "KickPlayer" then
+kickSelectedPlayer = selected
+end
+end, buttonText)
+ 
+return {
+container = container,
+dropdown = dropdown,
+actionButton = actionButton
+}
+end
+ 
+-- 补全玩家下拉菜单逻辑（之前未关联选择逻辑）
+local function createPlayerDropdown(dropdownButton, onSelectCallback, buttonText)
+local dropdownOpen = false
+local dropdownFrame
+ 
+dropdownButton.MouseButton1Click:Connect(function()
+if dropdownOpen then
+if dropdownFrame then dropdownFrame:Destroy() end
+dropdownOpen = false
+return
+end
+dropdownOpen = true
+ 
+-- 创建下拉菜单容器
+dropdownFrame = Instance.new("Frame")
+dropdownFrame.Size = UDim2.new(0.55, 0, 0, 150)
+dropdownFrame.Position = UDim2.new(0, 40, 0, 40)
+dropdownFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 50)
+dropdownFrame.BorderSizePixel = 0
+dropdownFrame.Parent = dropdownButton.Parent
+ 
+local dropdownCorner = Instance.new("UICorner")
+dropdownCorner.CornerRadius = UDim.new(0, 8)
+dropdownCorner.Parent = dropdownFrame
+ 
+local scrollingFrame = Instance.new("ScrollingFrame")
+scrollingFrame.Size = UDim2.new(1, 0, 1, 0)
+scrollingFrame.Position = UDim2.new(0, 0, 0, 0)
+scrollingFrame.BackgroundTransparency = 1
+scrollingFrame.ScrollBarThickness = 6
+scrollingFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
+scrollingFrame.Parent = dropdownFrame
+ 
+-- 遍历所有玩家，生成选项
+local yOffset = 0
+for _, otherPlayer in pairs(Players:GetPlayers()) do
+if otherPlayer ~= player then
+local playerButton = Instance.new("TextButton")
+playerButton.Size = UDim2.new(1, -10, 0, 30)
+playerButton.Position = UDim2.new(0, 5, 0, yOffset)
+playerButton.BackgroundColor3 = Color3.fromRGB(50, 50, 70)
+playerButton.Text = otherPlayer.Name
+playerButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+playerButton.TextSize = 14
+playerButton.Font = Enum.Font.Gotham
+playerButton.Parent = scrollingFrame
+ 
+local buttonCorner = Instance.new("UICorner")
+buttonCorner.CornerRadius = UDim.new(0, 6)
+buttonCorner.Parent = playerButton
+ 
+-- 点击选择玩家，触发回调
+playerButton.MouseButton1Click:Connect(function()
+onSelectCallback(otherPlayer)
+dropdownButton.Text = otherPlayer.Name
+dropdownFrame:Destroy()
+dropdownOpen = false
+showNotification("🎯", "玩家选择", "已选择: " .. otherPlayer.Name)
+end)
+ 
+yOffset += 35
+scrollingFrame.CanvasSize = UDim2.new(0, 0, 0, yOffset)
+end
+end
+ 
+-- 无其他玩家时显示提示
+if yOffset == 0 then
+local noPlayersLabel = Instance.new("TextLabel")
+noPlayersLabel.Size = UDim2.new(1, 0, 1, 0)
+noPlayersLabel.Position = UDim2.new(0, 0, 0, 0)
+noPlayersLabel.BackgroundTransparency = 1
+noPlayersLabel.Text = "无其他玩家"
+noPlayersLabel.TextColor3 = Color3.fromRGB(150, 150, 150)
+noPlayersLabel.TextSize = 14
+noPlayersLabel.Font = Enum.Font.Gotham
+noPlayersLabel.Parent = scrollingFrame
+end
+end)
+end
+ 
+-- 骑乘功能（补全逻辑，确保生效）
+playerSelector.actionButton.MouseButton1Click:Connect(function()
+if not selectedPlayer then
+showNotification("❌", "骑乘失败", "请先选择玩家")
+return
+end
+ 
+local targetChar = selectedPlayer.Character
+local myChar = player.Character
+if not targetChar or not myChar then
+showNotification("❌", "骑乘失败", "目标/自身角色未加载")
+return
+end
+ 
+local targetRoot = targetChar:FindFirstChild("HumanoidRootPart")
+local myRoot = myChar:FindFirstChild("HumanoidRootPart")
+if not targetRoot or not myRoot then
+showNotification("❌", "骑乘失败", "角色核心部件缺失")
+return
+end
+ 
+-- 断开之前的骑乘连接，避免重复绑定
+if rideConnection then rideConnection:Disconnect() end
+ 
+-- 骑乘核心：自身角色跟随目标角色上方
+rideConnection = RunService.Heartbeat:Connect(function()
+if not targetRoot.Parent or not myRoot.Parent then
+rideConnection:Disconnect()
+showNotification("🐎", "骑乘结束", "目标/自身角色消失")
+return
+end
+myRoot.CFrame = targetRoot.CFrame * CFrame.new(0, 3, 0) -- 保持在目标上方3格
+end)
+ 
+showNotification("🐎", "骑乘模式", "正在骑乘: " .. selectedPlayer.Name)
+end)
+ 
+-- 踢出玩家功能（补全提示，明确权限限制）
+kickPlayerSelector.actionButton.MouseButton1Click:Connect(function()
+if not kickSelectedPlayer then
+showNotification("❌", "踢出失败", "请先选择玩家")
+return
+end
+ 
+-- 本地脚本无踢出权限，提示用户需服务器脚本支持
+showNotification("👢", "踢出提示", "本地无权限，需在服务器脚本中添加Kick逻辑（示例：kickSelectedPlayer:Kick("被踢出")）")
+end)
+ 
+-- 透视功能（完全修复，解决按钮无法开启问题）
+local function toggleESP()
+if isESP then
+-- 关闭透视：清理所有ESP框和标签
+for _, box in pairs(espBoxes) do
+box:Destroy()
+end
+for _, label in pairs(espLabels) do
+label:Destroy()
+end
+espBoxes = {}
+espLabels = {}
+if espConnection then
+espConnection:Disconnect()
+espConnection = nil
+end
+isESP = false
+animateToggle(espToggle, false)
+showNotification("👁️", "玩家透视", "已关闭")
+else
+isESP = true
+animateToggle(espToggle, true)
+showNotification("👁️", "玩家透视", "已开启（显示玩家轮廓）")
+ 
+-- 透视核心逻辑：实时绘制其他玩家的ESP框
+espConnection = RunService.RenderStepped:Connect(function()
+if not isESP then return end
+ 
+-- 清理已消失的玩家ESP
+for playerName, box in pairs(espBoxes) do
+local targetPlayer = Players:FindFirstChild(playerName)
+if not targetPlayer or not targetPlayer.Character then
+box:Destroy()
+espBoxes[playerName] = nil
+if espLabels[playerName] then
+espLabels[playerName]:Destroy()
+espLabels[playerName] = nil
+end
+end
+end
+ 
+-- 为每个存活玩家绘制ESP
+for , otherPlayer in pairs(Players:GetPlayers()) do
+if otherPlayer ~= player then
+local char = otherPlayer.Character
+local humanoid = char and char:FindFirstChildOfClass("Humanoid")
+local rootPart = char and char:FindFirstChild("HumanoidRootPart")
+if char and humanoid and humanoid.Health > 0 and rootPart then
+local playerName = otherPlayer.Name
+-- 未创建ESP则新建
+if not espBoxes[playerName] then
+-- 1. 创建ESP轮廓框
+local espBox = Instance.new("Frame")
+espBox.Name = "ESPBox" .. playerName
+espBox.BackgroundTransparency = 1
+espBox.BorderColor3 = Color3.fromRGB(255, 100, 100)
+espBox.BorderSizePixel = 2
+espBox.Parent = screenGui -- 父级设为主UI，避免遮挡
+ 
+-- 2. 创建ESP名字标签（根据isESPName控制显示）
+local espNameLabel = Instance.new("TextLabel")
+espNameLabel.Name = "ESPName_" .. playerName
+espNameLabel.BackgroundTransparency = 1
+espNameLabel.Text = playerName
+espNameLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+espNameLabel.TextSize = 14
+espNameLabel.Font = Enum.Font.GothamBold
+espNameLabel.Parent = screenGui
+ 
+espBoxes[playerName] = espBox
+espLabels[playerName] = espNameLabel
+end
+ 
+-- 实时更新ESP框位置和大小（适配角色高度）
+local espBox = espBoxes[playerName]
+local espNameLabel = espLabels[playerName]
+-- 转换世界坐标到屏幕坐标
+local screenPos, onScreen = Workspace.CurrentCamera:WorldToScreenPoint(rootPart.Position)
+if onScreen then
+-- 调整ESP框大小（根据角色高度，1.8为默认角色高度）
+local espSizeY = humanoid.HumanoidRootPart.Size.Y * 1.8
+local espSizeX = humanoid.HumanoidRootPart.Size.X * 1.2
+espBox.Size = UDim2.new(0, espSizeX * 20, 0, espSizeY * 20) -- 乘以20适配屏幕像素
+espBox.Position = UDim2.new(0, screenPos.X - espBox.AbsoluteSize.X/2, 0, screenPos.Y - espBox.AbsoluteSize.Y/2)
+ 
+-- 控制名字标签显示/隐藏
+espNameLabel.Visible = isESPName
+if isESPName then
+espNameLabel.Position = UDim2.new(0, screenPos.X - espNameLabel.AbsoluteSize.X/2, 0, screenPos.Y - espBox.AbsoluteSize.Y - 15)
+end
+ 
+-- 控制血量显示（根据isESPHealth控制）
+if isESPHealth then
+local healthText = string.format("血量: %d/%d", math.floor(humanoid.Health), humanoid.MaxHealth)
+local espHealthLabel = espNameLabel:FindFirstChild("ESPHealth_" .. playerName) or Instance.new("TextLabel")
+espHealthLabel.Name = "ESPHealth_" .. playerName
+espHealthLabel.BackgroundTransparency = 1
+espHealthLabel.Text = healthText
+espHealthLabel.TextColor3 = Color3.fromRGB(100, 255, 100)
+espHealthLabel.TextSize = 12
+espHealthLabel.Font = Enum.Font.Gotham
+espHealthLabel.Parent = espNameLabel
+espHealthLabel.Visible = isESPHealth
+espHealthLabel.Position = UDim2.new(0, 0, 1, 5) -- 位于名字下方
+else
+local espHealthLabel = espNameLabel:FindFirstChild("ESPHealth_" .. playerName)
+if espHealthLabel then espHealthLabel.Visible = false end
+end
+else
+-- 玩家不在屏幕内，隐藏ESP
+espBox.Visible = false
+espNameLabel.Visible = false
+end
+end
+end
+end
+end)
+end
+end
+ 
+-- 透视-显示名字（联动ESP，修复开关）
+local function toggleESPName()
+isESPName = not isESPName
+animateToggle(espNameToggle, isESPName)
+-- 实时更新所有名字标签显示状态
+for _, label in pairs(espLabels) do
+label.Visible = isESPName and isESP -- 需ESP开启才显示
+end
+showNotification("📝", "ESP名字", isESPName and "已开启" or "已关闭")
+end
+ 
+-- 透视-显示血量（联动ESP，修复开关）
+local function toggleESPHealth()
+isESPHealth = not isESPHealth
+animateToggle(espHealthToggle, isESPHealth)
+-- 实时更新所有血量标签显示状态
+for _, label in pairs(espLabels) do
+local healthLabel = label:FindFirstChildOfClass("TextLabel")
+if healthLabel then healthLabel.Visible = isESPHealth and isESP end
+end
+showNotification("💓", "ESP血量", isESPHealth and "已开启" or "已关闭")
+end
+ 
+-- 自瞄功能（新增半径、力度控制，修复圆圈显示）
+local function toggleAimBot()
+if isAimBot then
+-- 关闭自瞄：断开连接，隐藏圆圈
+if aimBotConnection then
+aimBotConnection:Disconnect()
+aimBotConnection = nil
+end
+aimCircle.Visible = false
+isAimBot = false
+animateToggle(aimBotToggle, false)
+showNotification("🎯", "自动瞄准", "已关闭")
+else
+isAimBot = true
+animateToggle(aimBotToggle, true)
+aimCircle.Visible = true -- 开启自瞄时显示圆圈
+showNotification("🎯", "自动瞄准", "已开启（范围：" .. aimRadius .. "，力度：" .. aimPower .. "）")
+ 
+-- 自瞄核心逻辑：根据半径找目标，按力度控制瞄准速度
+aimBotConnection = RunService.RenderStepped:Connect(function()
+if not isAimBot or not Workspace.CurrentCamera then return end
+ 
+local myChar = player.Character
+local myHead = myChar and myChar:FindFirstChild("Head")
+if not myHead then return end
+ 
+local closestPlayer = nil
+local closestDistance = math.huge
+ 
+-- 1. 在自瞄半径内找最近的玩家
+for _, otherPlayer in pairs(Players:GetPlayers()) do
+if otherPlayer ~= player then
+local otherChar = otherPlayer.Character
+local otherHead = otherChar and otherChar:FindFirstChild("Head")
+local otherHumanoid = otherChar and otherChar:FindFirstChildOfClass("Humanoid")
+if otherChar and otherHead and otherHumanoid and otherHumanoid.Health > 0 then
+-- 计算摄像头到目标头部的直线距离（符合“自瞄半径”逻辑）
+local distance = (Workspace.CurrentCamera.CFrame.Position - otherHead.Position).Magnitude
+if distance < aimRadius and distance < closestDistance then
+closestDistance = distance
+closestPlayer = otherHead -- 瞄准目标为头部
+end
+end
+end
+end
+ 
+-- 2. 有目标则执行瞄准
+if closestPlayer then
+local camera = Workspace.CurrentCamera
+-- 计算目标方向，按力度控制瞄准平滑度（力度越大，瞄准越快）
+local targetCFrame = CFrame.lookAt(camera.CFrame.Position, closestPlayer.Position)
+-- 用Lerp实现平滑瞄准，aimPower/100控制插值比例（0-1，越大越快）
+camera.CFrame = camera.CFrame:Lerp(targetCFrame, aimPower / 100)
+end
+end)
+end
+end
+ 
+-- 自瞄半径设置（实时生效，同步圆圈大小）
+aimRadiusInput.actionButton.MouseButton1Click:Connect(function()
+local radius = tonumber(aimRadiusInput.textBox.Text)
+if radius and radius > 5 and radius < 200 then -- 限制范围5-200，避免异常
+aimRadius = radius
+-- 同步更新自瞄圆圈大小（半径*10适配屏幕像素，可调整系数）
+aimCircle.Size = UDim2.new(0, aimRadius * 10, 0, aimRadius * 10)
+aimCircle.Position = UDim2.new(0.5, -aimCircle.AbsoluteSize.X/2, 0.5, -aimCircle.AbsoluteSize.Y/2)
+aimRadiusInput.textBox.Text = ""
+showNotification("🔘", "自瞄半径", "已设置为: " .. aimRadius)
+else
+showNotification("❌", "自瞄半径", "无效数值（请输入5-200之间的数）")
+end
+end)
+ 
+-- 自瞄力度设置（实时生效）
+aimPowerInput.actionButton.MouseButton1Click:Connect(function()
+local power = tonumber(aimPowerInput.textBox.Text)
+if power and power > 1 and power < 100 then -- 限制范围1-100，1为最平滑，100为瞬间瞄准
+aimPower = power
+aimPowerInput.textBox.Text = ""
+showNotification("⚡", "自瞄力度", "已设置为: " .. aimPower)
+else
+showNotification("❌", "自瞄力度", "无效数值（请输入1-100之间的数）")
+end
+end)
+ 
+-- 动作-坐下（优化逻辑，避免冲突）
+local function toggleSit()
+isSitting = not isSitting
+animateToggle(sitToggle, isSitting)
+ 
+local character = player.Character
+if character then
+local humanoid = character:FindFirstChildOfClass("Humanoid")
+local seat = character:FindFirstChild("Seat") or Instance.new("Seat")
+seat.Name = "TempSeat"
+seat.Size = Vector3.new(1, 0.1, 1)
+seat.Position = character.HumanoidRootPart.Position - Vector3.new(0, 1, 0)
+seat.Anchored = true
+seat.CanCollide = true
+seat.Parent = character
+ 
+if isSitting then
+humanoid.Sit = true
+humanoid:MoveTo(seat.Position)
+showNotification("🪑", "坐下", "已坐下")
+else
+humanoid.Sit = false
+seat:Destroy()
+showNotification("❌", "坐下", "已站起")
+end
+end
+end
+ 
+-- 动作-跳舞（新增动画，修复开关）
+local function toggleDance()
+isDancing = not isDancing
+animateToggle(danceToggle, isDancing)
+ 
+local character = player.Character
+if not character then return end
+local humanoid = character:FindFirstChildOfClass("Humanoid")
+if not humanoid then return end
+ 
+-- 停止之前的跳舞动画
+local oldDanceAnim = character:FindFirstChild("DanceAnimation")
+if oldDanceAnim then oldDanceAnim:Destroy() end
+ 
+if isDancing then
+-- 加载Roblox默认跳舞动画（ID可替换为其他动画）
+local danceAnimId = "rbxassetid://1838144071" -- 经典跳舞动画
+local danceAnim = Instance.new("Animation")
+danceAnim.Name = "DanceAnimation"
+danceAnim.AnimationId = danceAnimId
+danceAnim.Parent = character
+ 
+local danceTrack = humanoid:LoadAnimation(danceAnim)
+danceTrack.Looped = true -- 循环播放
+danceTrack:Play()
+showNotification("💃", "跳舞", "开始跳舞（动画循环播放）")
+else
+showNotification("❌", "跳舞", "停止跳舞")
+end
+end
+ 
+-- 动作-趴下（完全修复，新增动画逻辑）
+local function toggleLay()
+isLaying = not isLaying
+animateToggle(layToggle, isLaying)
+ 
+local character = player.Character
+if not character then return end
+local humanoid = character:FindFirstChildOfClass("Humanoid")
+local rootPart = character:FindFirstChild("HumanoidRootPart")
+if not humanoid or not rootPart then return end
+ 
+if isLaying then
+-- 趴下逻辑：设置PlatformStand，调整身体高度
+humanoid.PlatformStand = true
+rootPart.CFrame = rootPart.CFrame * CFrame.new(0, -1, 0) -- 下沉1格，模拟趴下
+-- 禁用移动，避免趴下时乱飘
+humanoid.WalkSpeed = 0
+showNotification("🛏️", "趴下", "已趴下（禁止移动）")
+else
+-- 站起逻辑：恢复状态
+humanoid.PlatformStand = false
+rootPart.CFrame = rootPart.CFrame * CFrame.new(0, 1, 0) -- 恢复高度
+humanoid.WalkSpeed = 16 -- 恢复默认移动速度
+showNotification("❌", "趴下", "已站起（恢复移动）")
+end
+end
+ 
+-- 设置-头部大小（新增，带平滑动画）
+headSizeInput.actionButton.MouseButton1Click:Connect(function()
+local size = tonumber(headSizeInput.textBox.Text)
+local character = player.Character
+if character and size and size > 0.5 and size < 10 then -- 限制0.5-10倍，避免异常
+local head = character:FindFirstChild("Head")
+if head then
+-- 用Tween实现平滑缩放，避免瞬间变形
+local targetSize = Vector3.new(size, size, size)
+local tween = TweenService:Create(
+head,
+TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+{Size = targetSize}
+)
+tween:Play()
+tween.Completed:Connect(function()
+showNotification("👤", "头部大小", "已设置为: " .. size .. "倍")
+end)
+headSizeInput.textBox.Text = ""
+else
+showNotification("❌", "头部大小", "未找到角色头部部件")
+end
+else
+showNotification("❌", "头部大小", "无效数值（请输入0.5-10之间的数）")
+end
+end)
+ 
+-- 伪装帧率（修复，本地模拟生效）
+local fakeFpsInput = createInputWithButton("FakeFPS", "伪装帧率", "60", 100, settingsContent, "🖥️", "应用帧率")
+fakeFpsInput.actionButton.MouseButton1Click:Connect(function()
+local fps = tonumber(fakeFpsInput.textBox.Text)
+if fps and fps > 10 and fps < 300 then -- 限制10-300帧
+-- 本地伪装逻辑：修改UserInputService的FakeFrameRate（仅本地显示生效）
+UserInputService.FakeFrameRate = fps
+fakeFpsInput.textBox.Text = ""
+showNotification("🖥️", "伪装帧率", "已设置为: " .. fps .. "FPS（本地生效）")
+else
+showNotification("❌", "伪装帧率", "无效数值（请输入10-300之间的数）")
+end
+end)
+ 
+-- 伪装Ping（修复，本地模拟延迟生效）
+local fakePingInput = createInputWithButton("FakePing", "伪装Ping", "50", 200, settingsContent, "📶", "应用Ping")
+fakePingInput.actionButton.MouseButton1Click:Connect(function()
+local ping = tonumber(fakePingInput.textBox.Text)
+if ping and ping > 0 and ping < 1000 then -- 限制0-1000ms
+-- 本地伪装逻辑：模拟输入延迟，模拟Ping效果
+local oldInputConn = UserInputService.InputBegan:Connect(function(input, gameProcessed)
+if gameProcessed then return end
+-- 按Ping值延迟处理输入，模拟高Ping效果
+task.delay(ping / 1000, function()
+-- 延迟后触发原输入逻辑（此处以移动为例，可扩展其他输入）
+if input.UserInputType == Enum.UserInputType.Keyboard then
+local keyCode = input.KeyCode
+-- 模拟延迟后的按键响应（仅本地视觉生效）
+if keyCode == Enum.KeyCode.W then
+local rootPart = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+if rootPart then rootPart.Velocity += rootPart.CFrame.LookVector * 20 end
+end
+end
+end)
+end)
+fakePingInput.textBox.Text = ""
+showNotification("📶", "伪装Ping", "已设置为: " .. ping .. "ms（本地延迟模拟）")
+else
+showNotification("❌", "伪装Ping", "无效数值（请输入0-1000之间的数）")
+end
+end)
+ 
+-- 帧率优化（补全逻辑）
+fpsBoostToggle.toggle.MouseButton1Click:Connect(function()
+if isFPSBoost then
+-- 关闭帧率优化：恢复画质设置
+Lighting.GlobalShadows = true
+Lighting.QualityLevel = Enum.QualityLevel.Fantastic
+Workspace.GlobalWind.Enabled = true
+isFPSBoost = false
+animateToggle(fpsBoostToggle, false)
+showNotification("⚡", "帧率优化", "已关闭（恢复画质）")
+else
+-- 开启帧率优化：降低画质，减少渲染压力
+Lighting.GlobalShadows = false
+Lighting.QualityLevel = Enum.QualityLevel.Level1
+Workspace.GlobalWind.Enabled = false
+-- 隐藏远处建筑（距离>200的部件设为透明）
+local fpsBoostConn
+fpsBoostConn = RunService.Heartbeat:Connect(function()
+if not isFPSBoost then
+fpsBoostConn:Disconnect()
+return
+end
+local rootPart = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+if not rootPart then return end
+for _, part in pairs(Workspace:GetDescendants()) do
+if part:IsA("BasePart") and not part:IsDescendantOf(player.Character) then
+local distance = (part.Position - rootPart.Position).Magnitude
+part.Transparency = distance > 200 and 1 or 0
+end
+end
+end)
+isFPSBoost = true
+animateToggle(fpsBoostToggle, true)
+showNotification("⚡", "帧率优化", "已开启（降低画质，提升帧率）")
+end
+end)
+ 
+-- 人物旋转（补全逻辑）
+spinToggle.toggle.MouseButton1Click:Connect(function()
+if isSpinning then
+if spinConnection then
+spinConnection:Disconnect()
+spinConnection = nil
+end
+isSpinning = false
+animateToggle(spinToggle, false)
+showNotification("🌀", "人物旋转", "已关闭")
+else
+isSpinning = true
+animateToggle(spinToggle, true)
+showNotification("🌀", "人物旋转", "已开启（按设置速度旋转）")
+ 
+local character = player.Character
+local rootPart = character and character:FindFirstChild("HumanoidRootPart")
+if rootPart then
+spinConnection = RunService.Heartbeat:Connect(function()
+if not isSpinning or not rootPart.Parent then
+spinConnection:Disconnect()
+return
+end
+-- 按旋转速度绕Y轴旋转
+rootPart.CFrame = rootPart.CFrame * CFrame.Angles(0, math.rad(spinSpeed), 0)
+end)
+end
+end
+end)
+ 
+-- 旋转速度设置（补全逻辑）
+spinSpeedInput.actionButton.MouseButton1Click:Connect(function()
+local speed = tonumber(spinSpeedInput.textBox.Text)
+if speed and speed >= 1 and speed <= 30 then -- 限制1-30度/帧
+spinSpeed = speed
+spinSpeedInput.textBox.Text = ""
+showNotification("🌀", "旋转速度", "已设置为: " .. speed .. "度/帧")
+else
+showNotification("❌", "旋转速度", "无效数值（请输入1-30之间的数）")
+end
+end)
+ 
+-- 坐标传送（补全逻辑，增加合法性判断）
+local function teleportToCoordinates(coordsText)
+local coords = {}
+for coord in string.gmatch(coordsText, "[^,]+") do
+local num = tonumber(coord)
+if num then table.insert(coords, num) end
+end
+ 
+if #coords == 3 then
+local character = player.Character
+if character then
+local rootPart = character:FindFirstChild("HumanoidRootPart")
+if rootPart then
+-- 传送前检测位置合法性（避免传送到地下）
+local targetPos = Vector3.new(coords[1], coords[2], coords[3])
+local ray = Ray.new(targetPos + Vector3.new(0, 50, 0), Vector3.new(0, -100, 0)) -- 从上方50格向下射线检测
+local hitPart = Workspace:FindPartOnRay(ray)
+if hitPart then
+-- 若检测到地面，将Y轴抬高2格，避免卡地
+targetPos = Vector3.new(coords[1], hitPart.Position.Y + 2, coords[3])
+end
+rootPart.CFrame = CFrame.new(targetPos)
+return true
+end
+end
+end
+return false
+end
+teleportInput.actionButton.MouseButton1Click:Connect(function()
+if teleportToCoordinates(teleportInput.textBox.Text) then
+teleportInput.textBox.Text = ""
+showNotification("📍", "坐标传送", "已传送到目标位置")
+else
+showNotification("❌", "坐标传送", "无效坐标格式（请输入 x,y,z，如 100,20,100）")
+end
+end)
+ 
+-- 所有按钮事件绑定（确保无遗漏，解决“部分按钮无法开启”问题）
+-- 移动标签
+flyToggle.toggle.MouseButton1Click:Connect(toggleFlight)
+infJumpToggle.toggle.MouseButton1Click:Connect(toggleInfJump)
+speedInput.actionButton.MouseButton1Click:Connect(function()
+local speed = tonumber(speedInput.textBox.Text)
+local character = player.Character
+if character and speed and speed > 0 and speed < 200 then
+local humanoid = character:FindFirstChildOfClass("Humanoid")
+if humanoid then
+humanoid.WalkSpeed = speed
+speedInput.textBox.Text = ""
+showNotification("🏃", "移动速度", "已设置为: " .. speed)
+end
+else
+showNotification("❌", "移动速度", "无效数值（0-200之间）")
+end
+end)
+jumpInput.actionButton.MouseButton1Click:Connect(function()
+local power = tonumber(jumpInput.textBox.Text)
+local character = player.Character
+if character and power and power > 0 and power < 200 then
+local humanoid = character:FindFirstChildOfClass("Humanoid")
+if humanoid then
+humanoid.JumpPower = power
+jumpInput.textBox.Text = ""
+showNotification("↷", "跳跃高度", "已设置为: " .. power)
+end
+else
+showNotification("❌", "跳跃高度", "无效数值（0-200之间）")
+end
+end)
+gravityInput.actionButton.MouseButton1Click:Connect(function()
+local value = tonumber(gravityInput.textBox.Text)
+if value and value > 0 and value < 1000 then
+Workspace.Gravity = value
+gravityInput.textBox.Text = ""
+showNotification("🌍", "重力设置", "已设置为: " .. value)
+else
+showNotification("❌", "重力设置", "无效数值（0-1000之间）")
+end
+end)
+ 
+-- 基础标签
+godModeToggle.toggle.MouseButton1Click:Connect(toggleGodMode)
+noClipToggle.toggle.MouseButton1Click:Connect(toggleNoClip)
+noFallDamageToggle.toggle.MouseButton1Click:Connect(toggleNoFallDamage)
+antiPushToggle.toggle.MouseButton1Click:Connect(toggleAntiPush)
+antiThrowToggle.toggle.MouseButton1Click:Connect(toggleAntiThrow)
+healthInput.actionButton.MouseButton1Click:Connect(function()
+local health = tonumber(healthInput.textBox.Text)
+local character = player.Character
+if character and health and health > 0 then
+local humanoid = character:FindFirstChildOfClass("Humanoid")
+if humanoid then
+humanoid.MaxHealth = health
+humanoid.Health = health
+healthInput.textBox.Text = ""
+showNotification("❤️", "血量设置", "已设置为: " .. health)
+end
+else
+showNotification("❌", "血量设置", "无效数值（大于0）")
+end
+end)
+ 
+-- 透视标签（解决按钮无法开启）
+espToggle.toggle.MouseButton1Click:Connect(toggleESP)
+espNameToggle.toggle.MouseButton1Click:Connect(toggleESPName)
+espHealthToggle.toggle.MouseButton1Click:Connect(toggleESPHealth)
+ 
+-- 自瞄标签
+aimBotToggle.toggle.MouseButton1Click:Connect(toggleAimBot)
+ 
+-- 实验标签
+objectAttractToggle.toggle.MouseButton1Click:Connect(toggleObjectAttract)
+objectAttractDistanceInput.actionButton.MouseButton1Click:Connect(function()
+local distance = tonumber(objectAttractDistanceInput.textBox.Text)
+if distance and distance > 5 and distance < 100 then
+objectAttractDistance = distance
+objectAttractDistanceInput.textBox.Text = ""
+showNotification("📏", "吸引距离", "已设置为: " .. distance)
+else
+showNotification("❌", "吸引距离", "无效数值（5-100之间）")
+end
+end)
+objectAttractSpeedInput.actionButton.MouseButton1Click:Connect(function()
+local speed = tonumber(objectAttractSpeedInput.textBox.Text)
+if speed and speed >= 1 and speed <= 20 then
+objectAttractSpeed = speed
+objectAttractSpeedInput.textBox.Text = ""
+showNotification("🌀", "吸引速度", "已设置为: " .. speed)
+else
+showNotification("❌", "吸引速度", "无效数值（1-20之间）")
+end
+end)
+ridePlayerToggle.toggle.MouseButton1Click:Connect(function()
+isRidePlayer = not isRidePlayer
+animateToggle(ridePlayerToggle, isRidePlayer)
+-- 骑乘模式开关仅控制状态，选择玩家后点击“骑乘”按钮生效
+showNotification("🐎", "骑人模式", isRidePlayer and "已开启（请选择玩家并点击骑乘）" or "已关闭")
+end)
+ 
+-- 动作标签
+sitToggle.toggle.MouseButton1Click:Connect(toggleSit)
+danceToggle.toggle.MouseButton1Click:Connect(toggleDance)
+layToggle.toggle.MouseButton1Click:Connect(toggleLay)
+ 
+-- 设置标签（新增的伪装帧率/ Ping、头部大小）
+headSizeInput.actionButton.MouseButton1Click:Connect(headSizeInput.actionButton.MouseButton1Click)
+fakeFpsInput.actionButton.MouseButton1Click:Connect(fakeFpsInput.actionButton.MouseButton1Click)
+fakePingInput.actionButton.MouseButton1Click:Connect(fakePingInput.actionButton.MouseButton1Click)
+ 
+-- 角色重生后重置所有功能（避免重生后失效，修复bug）
+player.CharacterAdded:Connect(function(newChar)
+-- 重新获取角色核心部件
+local humanoid = newChar:WaitForChild("Humanoid", 10)
+local rootPart = newChar:WaitForChild("HumanoidRootPart", 10)
+local head = newChar:WaitForChild("Head", 10)
+ 
+-- 重置状态变量
+isFlying = false
+isInfJump = false
+isGodMode = false
+isNoClip = false
+isNoFallDamage = false
+isAntiPush = false
+isAntiThrow = false
+isESP = false
+isObjectAttract = false
+isRidePlayer = false
+isSpinning = false
+isAimBot = false
+isSitting = false
+isDancing = false
+isLaying = false
+ 
+-- 清理角色上的功能组件
+if rootPart then
+for _, child in pairs(rootPart:GetChildren()) do
+if child.Name == "FlyBodyVelocity" or child.Name == "AntiPushGyro" or child.Name == "AntiThrowVelocity" then
+child:Destroy()
+end
+end
+end
+ 
+-- 重置按钮状态（视觉同步）
+animateToggle(flyToggle, false)
+animateToggle(infJumpToggle, false)
+animateToggle(godModeToggle, false)
+animateToggle(noClipToggle, false)
+animateToggle(noFallDamageToggle, false)
+animateToggle(antiPushToggle, false)
+animateToggle(antiThrowToggle, false)
+animateToggle(espToggle, false)
+animateToggle(aimBotToggle, false)
+animateToggle(objectAttractToggle, false)
+animateToggle(ridePlayerToggle, false)
+animateToggle(danceToggle, false)
+animateToggle(layToggle, false)
+animateToggle(sitToggle, false)
+animateToggle(fpsBoostToggle, false)
+animateToggle(spinToggle, false)
+ 
+-- 重置飞行控制UI
+flightControls.direction.Visible = false
+flightControls.vertical.Visible = false
+flyDirection = Vector3.new(0, 0, 0)
+ 
+-- 重置自瞄圆圈
+aimCircle.Visible = false
+ 
+-- 重置头部大小为默认（1倍）
+if head then
+head.Size = Vector3.new(1, 1, 1)
+end
+ 
+-- 重置玩家属性
+if humanoid then
+humanoid.MaxHealth = 100
+humanoid.Health = 100
+humanoid.WalkSpeed = 16
+humanoid.JumpPower = 50
+humanoid.PlatformStand = false
+end
+ 
+showNotification("🔄", "角色重生", "所有功能已重置，可重新开启")
+end)
+ 
+-- 将主UI添加到玩家界面
+mainFrame.Parent = screenGui
+screenGui.Parent = playerGui
+ 
+-- 初始化提示：所有功能加载完成
+showNotification("🎮", "终极模拟器", "所有功能加载完成！卡密：" .. correctPassword)
 end
